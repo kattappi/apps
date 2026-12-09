@@ -1,0 +1,26 @@
+{
+ "name": "Pedir cita al taller",
+ "short_name": "Pedir cita",
+ "display": "standalone",
+ "background_color": "#b91c1c",
+ "theme_color": "#b91c1c",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "taller-cita-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "taller-cita-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "taller-cita-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
