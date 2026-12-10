@@ -53,6 +53,7 @@ a{color:inherit}
 
 /* Cabecera */
 body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--paper)}
+html{scroll-padding-top:5.5rem}
 header.top{position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:.8rem}
 .logo{display:flex; align-items:center; gap:.75rem; font:800 2.15rem/1 Outfit, var(--f-display); text-decoration:none; letter-spacing:-.03em; color:var(--ink)}
@@ -254,11 +255,16 @@ html.gal-open{overflow:hidden}
   .sector .side h3,.sector .side p{grid-column:1}
   .phone.mini{grid-column:2; grid-row:1 / span 2; margin-top:0; width:110px; border-width:4px; border-radius:16px}
   .contact .wrap{grid-template-columns:1fr; gap:2rem}
-  nav.links{display:none}
+  header.top .wrap{flex-wrap:wrap; row-gap:.55rem}
+  nav.links{order:3; width:100%; overflow-x:auto; white-space:nowrap; gap:1.3rem; font-size:.92rem; padding:.15rem 0 .1rem; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+  nav.links::-webkit-scrollbar{display:none}
+  nav.links a{flex:none; padding-block:.25rem}
+  html{scroll-padding-top:8rem}
   .picker{grid-template-columns:repeat(3, minmax(0, 1fr))}
 }
 @media (max-width:560px){
   .facts .wrap,.steps,.plans,.row2{grid-template-columns:1fr}
+  nav.links{flex-wrap:wrap; white-space:normal; overflow:visible; gap:.3rem 1rem; font-size:.88rem}
   section.block{padding-block:3.5rem}
   .rows li{grid-template-columns:1.8rem 3rem 1fr auto; gap:.5rem}
   .picker{grid-template-columns:repeat(2, minmax(0, 1fr))}
