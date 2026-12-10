@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Kattappi · apps para tu negocio</title>
+<meta name="description" content="Apps de citas, presupuestos y reservas para barberías, peluquerías, centros de uñas, fontaneros, electricistas, talleres mecánicos y hoteles. Prueba 14 días gratis.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='4' y='4' width='92' height='92' rx='24' fill='%23FFD23F'/%3E%3Cpath d='M36 20 V80 M64 20 V80 M20 42 H80' fill='none' stroke='%23161616' stroke-width='15' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una hoja de cálculo que se convierte en app. Rejilla de celdas como textura, marcador amarillo para lo importante. */
+:root{
+  --paper:#FAFAF7; --sheet:#FFFFFF; --ink:#161616; --muted:#5C5A53; --line:#E3E0D6; --grid:#EEEBE2;
+  --accent:#161616; --accent-ink:#FFD23F; --accent-soft:#FFF4CC; --mark:#FFD23F; --mark-ink:#161616;
+  --warn:#B8541F; --gold:#B8920A; --facts-ink:#E9E6DD;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --s-1:.8125rem; --s0:1rem; --s1:1.1875rem; --s2:1.5rem; --s3:2.125rem; --s4:clamp(2.4rem, 5.6vw, 4.1rem);
+  --wrap:1120px; --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#121211; --sheet:#1B1B19; --ink:#F3F1EA; --muted:#A9A69C; --line:#302F2B; --grid:#232220;
+  --accent:#FFD23F; --accent-ink:#161616; --accent-soft:#2C2712; --mark:#FFD23F; --mark-ink:#161616; --warn:#F08A55;
+  --gold:#FFD23F; --facts-ink:#3A3833;
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#121211; --sheet:#1B1B19; --ink:#F3F1EA; --muted:#A9A69C; --line:#302F2B; --grid:#232220;
+  --accent:#FFD23F; --accent-ink:#161616; --accent-soft:#2C2712; --mark:#FFD23F; --mark-ink:#161616; --warn:#F08A55;
+  --gold:#FFD23F; --facts-ink:#3A3833;
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--paper); color:var(--ink); font-family:var(--f-body); font-size:var(--s0); line-height:1.6; -webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display); line-height:1.08; text-wrap:balance; margin:0; letter-spacing:-.015em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:4px}
+.wrap{max-width:var(--wrap); margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.mark{background:linear-gradient(transparent 12%, var(--mark) 12%, var(--mark) 88%, transparent 88%); color:var(--mark-ink); padding:0 .12em; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+.eyebrow{font-family:var(--f-mono); font-size:var(--s-1); letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+.btn{display:inline-flex; align-items:center; gap:.5em; font:600 var(--s0)/1 var(--f-body); padding:.9em 1.3em; border-radius:999px; border:1.5px solid var(--accent); background:var(--accent); color:var(--accent-ink); text-decoration:none; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px); box-shadow:0 6px 18px -8px var(--accent)}
+.btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink); box-shadow:none}
+
+/* Aviso de muestra */
+.sample{background:var(--mark); color:var(--mark-ink); font-size:var(--s-1); font-weight:500}
+.sample .wrap{padding-block:.5rem; text-align:center}
+
+/* Cabecera */
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--paper)}
+header.top{position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:.8rem}
+.logo{display:flex; align-items:center; gap:.75rem; font:800 2.15rem/1 Outfit, var(--f-display); text-decoration:none; letter-spacing:-.03em; color:var(--ink)}
+.logo .tt{color:var(--gold)}
+.logo-mark{width:48px; height:48px; flex:none}
+@media (max-width:560px){ .logo{font-size:1.7rem; gap:.55rem} .logo-mark{width:38px; height:38px} }
+.lm-bg{fill:#FFD23F} .lm-tt{stroke:#161616} .lm-ch{fill:#161616}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .logo .tt{color:#FFD23F} }
+:root[data-theme="dark"] .logo .tt{color:#FFD23F}
+nav.links{display:flex; gap:1.6rem; font-weight:500; font-size:.95rem}
+nav.links a{text-decoration:none; color:var(--muted)}
+nav.links a:hover{color:var(--ink)}
+header.top .btn{padding:.7em 1.1em; font-size:.92rem} header.top{background:#161616; border-bottom-color:#161616} header.top .logo{color:#FFFFFF} header.top .logo .tt{color:#FFD23F !important} header.top nav.links a{color:#FFD23F} header.top nav.links a:hover{color:#FFFFFF} header.top .btn{background:#FFD23F; border-color:#FFD23F; color:#161616}
+
+/* Hero */
+.hero{position:relative; overflow:hidden; border-bottom:1px solid var(--line)}
+.hero::before{content:""; position:absolute; inset:0; background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size:96px 28px; mask-image:linear-gradient(180deg, #000 0%, transparent 85%); -webkit-mask-image:linear-gradient(180deg, #000 0%, transparent 85%); pointer-events:none}
+.hero .wrap{position:relative; display:grid; grid-template-columns:1.05fr .95fr; gap:3rem; align-items:center; padding-block:4.5rem 4rem}
+.hero h1{font-size:var(--s4); font-weight:800}
+.hero .lead{font-size:var(--s1); color:var(--muted); max-width:34em; margin-top:1.3rem}
+.hero .ctas{display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2rem}
+.hero .note{margin-top:1rem; font-size:var(--s-1); color:var(--muted)}
+
+/* Muestra de app en el hero */
+.app{background:var(--sheet); border:1px solid var(--line); border-radius:14px; box-shadow:0 30px 60px -30px rgba(10,40,25,.35); overflow:hidden; min-width:0}
+.app-bar{display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.85rem 1rem; border-bottom:1px solid var(--line)}
+.app-bar b{font-family:var(--f-display); font-size:1.05rem}
+.app-bar span{font-family:var(--f-mono); font-size:.75rem; color:var(--muted)}
+.chips{display:flex; gap:.4rem; padding:.7rem 1rem; border-bottom:1px solid var(--line); flex-wrap:wrap}
+.chip{font-size:.78rem; font-weight:600; padding:.3em .75em; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.chip.off{background:transparent; color:var(--muted); border:1px solid var(--line)}
+.rows{list-style:none; margin:0; padding:0; font-variant-numeric:tabular-nums}
+.rows li{display:grid; grid-template-columns:2.2rem 3.4rem 1fr auto; align-items:center; gap:.7rem; padding:.62rem 1rem .62rem 0; border-bottom:1px solid var(--grid); font-size:.92rem}
+.rows li:last-child{border-bottom:0}
+.rows .n{font-family:var(--f-mono); font-size:.7rem; color:var(--muted); text-align:center; border-right:1px solid var(--grid); align-self:stretch; display:grid; place-items:center}
+.rows .h{font-family:var(--f-mono); font-weight:500}
+.rows .who{min-width:0}
+.rows .who b{display:block; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rows .who small{color:var(--muted); font-size:.8rem}
+.tag{font-size:.72rem; font-weight:700; padding:.25em .6em; border-radius:6px; white-space:nowrap}
+.tag.ok{background:var(--accent-soft); color:var(--accent)}
+.tag.web{background:var(--mark); color:var(--mark-ink)}
+.tag.free{border:1px dashed var(--line); color:var(--muted)}
+.app-foot{padding:.6rem 1rem; font-size:.72rem; color:var(--muted); font-family:var(--f-mono); border-top:1px solid var(--line); background:var(--paper)}
+
+/* Franja de garantías */
+.facts .wrap{display:grid; grid-template-columns:repeat(4, 1fr); gap:1.5rem; padding-block:2.2rem}
+.fact b{display:block; font-family:var(--f-display); font-size:1.1rem}
+.fact span{color:var(--muted); font-size:.92rem}
+
+section.block{padding-block:5rem}
+section.block + section.block{border-top:1px solid var(--line)}
+.head{max-width:40rem; display:grid; gap:.8rem; margin-bottom:2.6rem}
+.head h2{font-size:var(--s3); font-weight:700}
+.head p{color:var(--muted); font-size:var(--s1)}
+
+/* Apps */
+.sector{display:grid; grid-template-columns:13rem 1fr; gap:2rem; padding-block:2rem; border-top:1px solid var(--line)}
+.sector:first-of-type{border-top:0; padding-top:0}
+.sector h3{font-size:var(--s2)}
+.sector .side p{color:var(--muted); font-size:.92rem; margin-top:.5rem}
+.cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem}
+.card{background:var(--sheet); border:1px solid var(--line); border-radius:var(--r); padding:1.3rem 1.3rem 1.4rem; display:flex; flex-direction:column; gap:.8rem; min-width:0}
+.card h4{margin:0; font:700 1.2rem/1.2 var(--f-display)}
+.card .for{font-size:.88rem; color:var(--muted); margin-top:-.4rem}
+.card ul{margin:0; padding:0; list-style:none; display:grid; gap:.45rem; font-size:.93rem}
+.card li{display:grid; grid-template-columns:1rem 1fr; gap:.5rem}
+.card li::before{content:""; width:.55rem; height:.55rem; margin-top:.5rem; border-radius:2px; background:var(--accent)}
+
+/* Capturas reales */
+.shots{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:1.4rem}
+.shot{margin:0; display:grid; gap:.9rem; align-content:start}
+.phone{border:7px solid var(--ink); border-radius:30px; overflow:hidden; background:var(--sheet); aspect-ratio:1/2; max-width:100%; box-shadow:0 24px 40px -26px rgba(10,40,25,.45)}
+.phone img{display:block; width:100%; height:100%; object-fit:cover; object-position:top}
+.phone.mini{margin-top:1.3rem; width:100%; max-width:190px; aspect-ratio:9/14; border-width:6px; border-radius:24px}
+.shot figcaption{display:grid; gap:.15rem; padding-inline:.2rem}
+.shot figcaption b{font-family:var(--f-display); font-size:1.05rem}
+.shot figcaption span{color:var(--muted); font-size:.9rem}
+
+/* Cómo funciona: pasos reales en orden */
+.steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, 1fr); gap:1rem; counter-reset:paso}
+.steps li{counter-increment:paso; position:relative; padding:1.2rem 1.2rem 1.3rem; border:1px solid var(--line); border-radius:var(--r); background:var(--sheet); display:grid; gap:.45rem; align-content:start}
+.steps li::before{content:counter(paso); font:500 .78rem/1 var(--f-mono); color:var(--accent); border:1px solid var(--accent); border-radius:6px; width:1.8rem; height:1.8rem; display:grid; place-items:center; margin-bottom:.3rem}
+.steps b{font-family:var(--f-display); font-size:1.12rem}
+.steps p{font-size:.92rem; color:var(--muted)}
+.code{font-family:var(--f-mono); font-size:.86rem; background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:.15em .45em; white-space:nowrap}
+
+/* Precios */
+.plans{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; max-width:860px}
+.plan{border:1px solid var(--line); border-radius:14px; padding:1.8rem; background:var(--sheet); display:grid; gap:1rem; align-content:start}
+.plan.alt{border:1.5px solid var(--accent)}
+.plan .kind{font-family:var(--f-mono); font-size:var(--s-1); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.plan h3{font-size:1.6rem}
+.price{display:flex; align-items:baseline; gap:.4rem; font-family:var(--f-display); font-variant-numeric:tabular-nums}
+.price .amt{font-size:2.6rem; font-weight:800; letter-spacing:-.02em}
+.price .per{color:var(--muted); font-family:var(--f-body); font-weight:500}
+.tbd{font-size:.78rem; color:var(--warn); font-weight:600}
+.plan ul{margin:0; padding:0; list-style:none; display:grid; gap:.5rem; font-size:.95rem}
+.plan li{display:grid; grid-template-columns:1.2rem 1fr; gap:.4rem}
+.plan li::before{content:"✓"; color:var(--accent); font-weight:700}
+.pay{display:inline-flex; gap:.3rem; padding:.3rem; border:1px solid var(--line); border-radius:999px; background:var(--sheet); margin-bottom:1.4rem; flex-wrap:wrap}
+.pay label{position:relative; cursor:pointer}
+.pay input{position:absolute; opacity:0; inset:0; margin:0; cursor:pointer}
+.pay span{display:block; padding:.55rem 1.1rem; border-radius:999px; font-weight:600; font-size:.93rem; color:var(--muted)}
+.pay input:checked + span{background:var(--accent); color:var(--accent-ink)}
+.pay input:focus-visible + span{outline:3px solid var(--accent); outline-offset:2px}
+.tier{display:inline-block; font:600 .68rem/1 var(--f-mono); letter-spacing:.04em; text-transform:uppercase; padding:.3em .5em; border-radius:5px; background:var(--mark); color:var(--mark-ink); margin-left:.35rem; vertical-align:.12em}
+.tier.inc{background:var(--accent-soft); color:var(--accent)}
+.plans-note{margin-top:1.4rem; color:var(--muted); font-size:.92rem; max-width:52rem}
+
+/* Comparativa */
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--r); background:var(--sheet)}
+table{border-collapse:collapse; width:100%; min-width:560px; font-size:.95rem}
+th,td{text-align:left; padding:.85rem 1rem; border-bottom:1px solid var(--grid); vertical-align:top}
+thead th{font:600 var(--s-1)/1.3 var(--f-mono); text-transform:uppercase; letter-spacing:.05em; color:var(--muted); background:var(--paper)}
+tbody tr:last-child td{border-bottom:0}
+td.us{font-weight:600; color:var(--accent)}
+td:first-child{color:var(--muted)}
+
+/* Preguntas */
+.faq{display:grid; gap:.6rem; max-width:52rem}
+details{border:1px solid var(--line); border-radius:var(--r); background:var(--sheet)}
+summary{cursor:pointer; padding:1rem 1.2rem; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+"; font-family:var(--f-mono); color:var(--accent); font-size:1.2rem; line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 1.2rem 1.1rem; color:var(--muted); max-width:46rem}
+
+/* Contacto */
+.contact{background:var(--accent-soft)}
+.contact .wrap{display:grid; grid-template-columns:.9fr 1.1fr; gap:3rem; align-items:start}
+.contact .head{margin:0}
+.contact .who{margin-top:1.6rem; display:grid; gap:.3rem; font-size:.95rem}
+form{background:var(--sheet); border:1px solid var(--line); border-radius:14px; padding:1.6rem; display:grid; gap:1rem; min-width:0}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:1rem}
+label{display:grid; gap:.35rem; font-weight:600; font-size:.9rem}
+input,select,textarea{font:inherit; font-weight:400; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:.7rem .8rem; width:100%; min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent); outline-offset:0; border-color:transparent}
+textarea{min-height:6rem; resize:vertical}
+.radios{display:flex; flex-wrap:wrap; gap:.5rem}
+.radios label{display:flex; align-items:center; gap:.45rem; font-weight:500; border:1px solid var(--line); border-radius:999px; padding:.45rem .9rem; background:var(--paper); cursor:pointer}
+.radios input{width:auto; margin:0; accent-color:var(--accent)}
+.legal{font-size:.8rem; color:var(--muted)}
+.sent{border:1.5px solid var(--accent); border-radius:10px; padding:1rem 1.1rem; background:var(--accent-soft); font-size:.95rem}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding-block:2rem; font-size:.88rem; color:var(--muted)}
+footer nav{display:flex; gap:1.2rem; flex-wrap:wrap}
+
+
+[hidden]{display:none!important}
+
+/* tarjetas que abren la galería */
+.card[data-galeria]{cursor:pointer; transition:border-color .15s ease, transform .15s ease}
+.card[data-galeria]:hover{border-color:var(--accent); transform:translateY(-2px)}
+.ver{margin-top:auto; align-self:flex-start; white-space:nowrap; display:inline-flex; align-items:center; gap:.55em; font:600 .92rem/1 var(--f-body); color:var(--accent); background:var(--accent-soft); border:0; border-radius:999px; padding:.7em 1.05em; cursor:pointer}
+.ver .n{font:500 .74rem/1 var(--f-mono); color:var(--muted)}
+.ver:focus-visible,.pick:focus-visible,.gal button:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+/* «Por dentro»: elegir app */
+.picker{display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:1rem}
+.pick{display:grid; gap:.7rem; justify-items:center; align-content:start; text-align:center; background:var(--sheet); border:1px solid var(--line); border-radius:var(--r); padding:1.1rem .7rem 1rem; cursor:pointer; font:700 1rem/1.2 var(--f-display); color:var(--ink); transition:border-color .15s ease, transform .15s ease}
+.pick:hover{border-color:var(--accent); transform:translateY(-2px)}
+.pick .phone{width:100%; max-width:130px; border-width:5px; border-radius:20px}
+.pick small{font:500 .74rem/1.2 var(--f-mono); color:var(--muted); letter-spacing:.02em}
+/* visor de pantallas */
+.gal{position:fixed; inset:0; z-index:60; background:var(--paper); display:grid; grid-template-rows:auto minmax(0, 1fr) auto; padding-block:env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px)}
+.gal-top,.gal-bot{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:.9rem; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.gal-top{border-bottom:1px solid var(--line)}
+.gal-bot{border-top:1px solid var(--line); flex-wrap:wrap}
+.gal-top h3{font:700 var(--s2)/1.1 var(--f-display); text-wrap:balance}
+.gal-top p{font:500 .78rem/1 var(--f-mono); color:var(--muted); letter-spacing:.04em; text-transform:uppercase; margin-bottom:.35rem}
+.gal-x{flex:0 0 auto; width:2.6rem; height:2.6rem; border-radius:999px; border:1.5px solid var(--line); background:var(--sheet); color:var(--ink); font-size:1.3rem; line-height:1; cursor:pointer}
+.gal-x:hover{border-color:var(--ink)}
+.gal-track{--w:min(300px, 76vw, calc((100dvh - 15rem) * .462)); display:grid; grid-auto-flow:column; grid-auto-columns:var(--w); gap:clamp(1rem, 3vw, 2.2rem); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; align-items:start; padding-block:1.4rem 1rem; padding-inline:max(16px, calc(50% - var(--w) / 2)); scrollbar-width:thin}
+.gal-track figure{margin:0; display:grid; gap:.8rem; scroll-snap-align:center; opacity:.55; transition:opacity .2s ease}
+.gal-track figure.on{opacity:1}
+.gal-track .phone{aspect-ratio:390/844; width:100%; border-width:7px; border-radius:30px}
+.gal-track figcaption{display:grid; gap:.25rem}
+.gal-track figcaption b{font:700 1.05rem/1.2 var(--f-display)}
+.gal-track figcaption span{color:var(--muted); font-size:.9rem; line-height:1.4}
+.gal-nav{display:flex; align-items:center; gap:.7rem}
+.gal-nav button{width:2.8rem; height:2.8rem; border-radius:999px; border:1.5px solid var(--line); background:var(--sheet); color:var(--ink); font-size:1.1rem; cursor:pointer}
+.gal-nav button:hover:not(:disabled){border-color:var(--ink)}
+.gal-nav button:disabled{opacity:.35; cursor:default}
+.gal-count{font:500 .9rem/1 var(--f-mono); color:var(--muted); font-variant-numeric:tabular-nums; min-width:3.5rem; text-align:center}
+.gal-dots{display:flex; gap:.4rem}
+.gal-dots i{width:.5rem; height:.5rem; border-radius:999px; background:var(--line)}
+.gal-dots i.on{background:var(--accent)}
+html.gal-open{overflow:hidden}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr; padding-block:3rem}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .sector{grid-template-columns:1fr; gap:1rem}
+  .steps{grid-template-columns:1fr 1fr}
+  .shots{grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(210px, 46%); overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:.8rem}
+  .shot{scroll-snap-align:start}
+  .sector .side{display:grid; grid-template-columns:1fr auto; column-gap:1rem; align-items:start}
+  .sector .side h3,.sector .side p{grid-column:1}
+  .phone.mini{grid-column:2; grid-row:1 / span 2; margin-top:0; width:110px; border-width:4px; border-radius:16px}
+  .contact .wrap{grid-template-columns:1fr; gap:2rem}
+  nav.links{display:none}
+  .picker{grid-template-columns:repeat(3, minmax(0, 1fr))}
+}
+@media (max-width:560px){
+  .facts .wrap,.steps,.plans,.row2{grid-template-columns:1fr}
+  section.block{padding-block:3.5rem}
+  .rows li{grid-template-columns:1.8rem 3rem 1fr auto; gap:.5rem}
+  .picker{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .gal-dots{display:none}
+  .gal-track{--w:min(400px, 80vw, calc((100dvh - 15.5rem) * .462))}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} .gal-track{scroll-behavior:auto} }
+
+/* ALEGRIA: cada app con su color (el mismo que usa la app por dentro) */
+:root{
+  --c-barberia:#161616; --c-peluqueria:#BE185D; --c-unas:#DB2777; --c-fontaneria:#0E7490; --c-electricidad:#EA580C; --c-taller:#B91C1C; --c-hotel:#15803D;
+  --sun:#FFD23F; --sky:#38BDF8; --rose:#FB7185;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --c-barberia:#7D7D7D; --c-peluqueria:#F472B6; --c-unas:#F9A8D4; --c-fontaneria:#22D3EE; --c-electricidad:#FDBA74; --c-taller:#F87171; --c-hotel:#4ADE80; }}
+:root[data-theme="dark"]{ --c-barberia:#7D7D7D; --c-peluqueria:#F472B6; --c-unas:#F9A8D4; --c-fontaneria:#22D3EE; --c-electricidad:#FDBA74; --c-taller:#F87171; --c-hotel:#4ADE80; }
+[data-galeria="barberia"],[data-abrir="barberia"],.gal[data-app="barberia"]{--c:var(--c-barberia)}
+[data-galeria="peluqueria"],[data-abrir="peluqueria"],.gal[data-app="peluqueria"]{--c:var(--c-peluqueria)}
+[data-galeria="unas"],[data-abrir="unas"],.gal[data-app="unas"]{--c:var(--c-unas)}
+[data-galeria="fontaneria"],[data-abrir="fontaneria"],.gal[data-app="fontaneria"]{--c:var(--c-fontaneria)}
+[data-galeria="electricidad"],[data-abrir="electricidad"],.gal[data-app="electricidad"]{--c:var(--c-electricidad)}
+[data-galeria="taller"],[data-abrir="taller"],.gal[data-app="taller"]{--c:var(--c-taller)}
+[data-galeria="hotel"],[data-abrir="hotel"],.gal[data-app="hotel"]{--c:var(--c-hotel)}
+
+/* portada con manchas de color */
+.hero{background:radial-gradient(38rem 24rem at 92% 8%, color-mix(in srgb, var(--sun) 38%, transparent), transparent 70%),
+  radial-gradient(30rem 22rem at 70% 100%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%),
+  radial-gradient(26rem 20rem at 0% 0%, color-mix(in srgb, var(--sun) 18%, transparent), transparent 70%), var(--paper)}
+.facts{background:var(--accent); color:var(--accent-ink)}
+.facts .fact span{color:var(--facts-ink)}
+.fact b::before{content:""; display:inline-block; width:.7rem; height:.7rem; border-radius:3px; background:var(--accent-ink); margin-right:.5rem; vertical-align:.05em}
+
+/* sectores y tarjetas de cada app */
+.sector .side h3{display:inline-block; justify-self:start; padding:.15em .45em; border-radius:8px; background:#161616; color:#FFD23F; box-shadow:0 0 0 1px color-mix(in srgb, #FFD23F 30%, transparent)}
+.card[data-galeria]{border:0; background:linear-gradient(170deg, color-mix(in srgb, var(--c) 16%, var(--sheet)) 0, var(--sheet) 9rem); box-shadow:0 1px 0 color-mix(in srgb, var(--c) 25%, transparent), 0 18px 34px -24px color-mix(in srgb, var(--c) 70%, transparent)}
+.card[data-galeria]:hover{border-color:transparent; box-shadow:0 1px 0 color-mix(in srgb, var(--c) 25%, transparent), 0 24px 40px -22px color-mix(in srgb, var(--c) 85%, transparent)}
+.card[data-galeria] h4{color:var(--c)}
+.card[data-galeria] li::before{background:var(--c); border-radius:50%}
+.card[data-galeria] .ver{background:var(--c); color:#fff}
+.card[data-galeria] .ver:hover{filter:brightness(1.08)}
+
+/* «Por dentro»: tarjetas de color */
+#por-dentro{background:linear-gradient(180deg, color-mix(in srgb, var(--sun) 22%, var(--paper)), var(--paper) 70%)}
+.pick{border:0; color:#fff; background:linear-gradient(160deg, color-mix(in srgb, var(--c) 78%, #fff) 0, var(--c) 60%); box-shadow:0 20px 34px -22px var(--c); font-size:1.08rem; padding:1.2rem .8rem 1.1rem}
+.pick:hover{transform:translateY(-4px) rotate(-1deg); border-color:transparent}
+.pick small{color:color-mix(in srgb, #fff 85%, transparent)}
+.pick .phone{max-width:150px; border-color:#111; transform:rotate(-2deg); transition:transform .2s ease}
+.pick:hover .phone{transform:rotate(0)}
+
+/* visor a todo color, fotos más grandes */
+.gal{background:radial-gradient(40rem 30rem at 85% 0%, color-mix(in srgb, #fff 22%, transparent), transparent 70%),
+  radial-gradient(36rem 28rem at 0% 100%, color-mix(in srgb, var(--sun) 30%, transparent), transparent 70%),
+  linear-gradient(150deg, color-mix(in srgb, var(--c) 82%, #fff) 0, var(--c) 55%, color-mix(in srgb, var(--c) 75%, #000) 100%); color:#fff}
+.gal-top,.gal-bot{border-color:color-mix(in srgb, #fff 25%, transparent); padding-block:.6rem}
+.gal-top p{color:color-mix(in srgb, #fff 80%, transparent)}
+.gal-top h3{color:#fff}
+.gal-x,.gal-nav button{background:color-mix(in srgb, #fff 18%, transparent); border-color:color-mix(in srgb, #fff 45%, transparent); color:#fff}
+.gal-x:hover,.gal-nav button:hover:not(:disabled){background:#fff; color:var(--c); border-color:#fff}
+.gal-count{color:#fff}
+.gal-dots i{background:color-mix(in srgb, #fff 35%, transparent)}
+.gal-dots i.on{background:#fff; width:1.4rem}
+.gal .btn{background:#fff; color:var(--c); border-color:#fff}
+.gal-track{--w:min(400px, 84vw, calc((100dvh - 15.5rem) * .462)); padding-block:1.1rem .6rem}
+.gal-track .phone{border-color:#111; box-shadow:0 30px 50px -24px rgba(0,0,0,.55)}
+.gal-track figure{opacity:.45}
+.gal-track figure.on{opacity:1}
+.gal-track figure.on .phone{transform:translateY(-6px)}
+.gal-track .phone{transition:transform .25s ease}
+.gal-track figcaption b{color:#fff; font-size:1.15rem}
+.gal-track figcaption span{color:color-mix(in srgb, #fff 85%, transparent)}
+.gal-emoji{font-size:1.4em; margin-right:.3em}
+
+/* Portada: tres móviles reales en abanico */
+.hero-phones{position:relative; margin:0; min-width:0; height:clamp(420px, 46vw, 560px)}
+.hp{position:absolute; top:6%; width:clamp(140px, 38%, 230px); padding:0; border:0; background:none; cursor:pointer; display:grid; gap:.7rem; justify-items:center; transition:transform .25s ease}
+.hp .phone{width:100%; aspect-ratio:390/844; border-color:#111; border-width:7px; box-shadow:0 30px 50px -26px rgba(0,0,0,.5)}
+.hp-1{left:0; transform:rotate(-7deg); --c:var(--c-unas)}
+.hp-2{left:50%; top:0; z-index:2; transform:translateX(-50%); --c:var(--c-barberia)}
+.hp-3{right:0; transform:rotate(7deg); --c:var(--c-fontaneria)}
+.hp-1:hover{transform:rotate(-4deg) translateY(-6px)}
+.hp-2:hover{transform:translateX(-50%) translateY(-6px)}
+.hp-3:hover{transform:rotate(4deg) translateY(-6px)}
+.hp-tag{font:700 .85rem/1 var(--f-display); background:var(--c); color:#fff; padding:.45em .8em; border-radius:999px; white-space:nowrap}
+.hp:focus-visible{outline:3px solid var(--accent); outline-offset:6px; border-radius:30px}
+.hp-note{position:absolute; left:0; right:0; bottom:0; text-align:center; font:500 .78rem/1.4 var(--f-mono); color:var(--muted)}
+@media (max-width:900px){ .hero-phones{height:clamp(380px, 110vw, 520px)} .hp{width:40%} }
+
+/* Textos legales: paneles que se abren con #aviso-legal, #privacidad y #cookies */
+.doc{display:none; position:fixed; inset:0; z-index:70; overflow-y:auto; overscroll-behavior:contain; background:var(--paper); padding-block:env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px)}
+.doc:target{display:block}
+html:has(.doc:target){overflow:hidden}
+.doc-bar{position:sticky; top:0; z-index:1; background:color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.doc-bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:.8rem}
+.doc-bar b{font:700 1.05rem/1.2 var(--f-display)}
+.doc-x{font:600 .92rem/1 var(--f-body); text-decoration:none; padding:.65em 1em; border-radius:999px; border:1.5px solid var(--line); background:var(--sheet); color:var(--ink); white-space:nowrap}
+.doc-x:hover{border-color:var(--ink)}
+.doc-body{max-width:44rem; padding-block:2.2rem 4rem; display:grid; gap:1rem; line-height:1.65}
+.doc-body h2{font-size:var(--s3); font-weight:800}
+.doc-body h3{font-size:1.2rem; font-weight:700; margin-top:1rem}
+.doc-body ul{margin:0; padding-left:1.2rem; display:grid; gap:.35rem}
+.doc-body .upd{font:500 .8rem/1.4 var(--f-mono); color:var(--muted)}
+.doc-table{display:grid; grid-template-columns:minmax(9rem, auto) 1fr; border:1px solid var(--line); border-radius:var(--r); background:var(--sheet); overflow:hidden}
+.doc-table dt,.doc-table dd{margin:0; padding:.65rem .9rem; border-bottom:1px solid var(--grid); min-width:0; overflow-wrap:anywhere}
+.doc-table dt{font-weight:600; color:var(--muted); background:var(--paper)}
+.doc-table dt:last-of-type,.doc-table dd:last-of-type{border-bottom:0}
+.hueco{background:var(--mark); color:var(--mark-ink); font-weight:700; padding:0 .3em; border-radius:4px}
+@media (max-width:560px){ .doc-table{grid-template-columns:1fr} .doc-table dt{border-bottom:0; padding-bottom:.2rem} }
+/* Formulario: información básica de privacidad y casilla */
+.rgpd{font-size:.8rem; color:var(--muted); border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:.75rem .9rem; display:grid; gap:.25rem}
+.rgpd b{color:var(--ink)}
+.acepto{display:flex; align-items:flex-start; gap:.55rem; font-weight:500; font-size:.9rem}
+.acepto input{width:auto; margin:.25rem 0 0; accent-color:var(--accent)}
+footer a{color:inherit}
+footer nav a{text-decoration:none}
+footer nav a:hover{text-decoration:underline}
+
+/* Galería: ver en móvil, tablet u ordenador */
+.gal-top{flex-wrap:wrap}
+.gal-disp{display:inline-flex; gap:.2rem; padding:.25rem; border-radius:999px; background:color-mix(in srgb, #fff 18%, transparent); border:1px solid color-mix(in srgb, #fff 35%, transparent)}
+.gal-disp button{border:0; background:none; color:#fff; font:600 .88rem/1 var(--f-body); padding:.6em 1em; border-radius:999px; cursor:pointer}
+.gal-disp button[aria-pressed="true"]{background:#fff; color:var(--c)}
+.gal-disp button:focus-visible{outline:2px solid #fff; outline-offset:2px}
+.gal[data-disp="tablet"] .gal-track{--w:min(820px, 88vw, calc((100dvh - 17rem) * 1.44))}
+.gal[data-disp="pc"] .gal-track{--w:min(1000px, 90vw, calc((100dvh - 17rem) * 1.6))}
+.screen{display:block; width:100%; max-width:100%; overflow:hidden; background:#111; border:12px solid #111; box-shadow:0 30px 50px -24px rgba(0,0,0,.55); transition:transform .25s ease}
+.screen img{display:block; width:100%; height:100%; object-fit:cover; object-position:top}
+.screen.tablet{aspect-ratio:1180/820; border-radius:28px; border-width:16px}
+.screen.pc{aspect-ratio:1440/900; border-radius:14px 14px 6px 6px; border-width:10px 10px 24px}
+.gal-track figure.on .screen{transform:translateY(-6px)}
+.pick small{text-wrap:balance}
+@media (max-width:560px){ .screen.tablet{border-width:9px; border-radius:18px} .screen.pc{border-width:6px 6px 14px} }
+/* App a la carta */
+.carta{background:#161616; color:#FAFAF7}
+.carta .head p{color:#C9C6BC}
+.carta .head .eyebrow{color:#FFD23F}
+.carta .wrap{display:grid; grid-template-columns:.8fr 1.2fr; gap:3rem; align-items:start}
+.carta .wrap > *{min-width:0}
+.carta ol{margin:1.6rem 0 0; padding-left:1.3rem; display:grid; gap:.6rem; color:#C9C6BC}
+.carta ol b{color:#FFD23F}
+.carta form{color:var(--ink)}
+.carta fieldset{border:0; padding:0; margin:0; display:grid; gap:.5rem; min-width:0}
+.carta legend{font-weight:600; font-size:.9rem; margin-bottom:.5rem; padding:0}
+.carta .grupo{font:700 1.1rem/1.2 var(--f-display); padding-top:.6rem; border-top:1px solid var(--line)}
+.carta .grupo:first-child{border-top:0; padding-top:0}
+.llama-carta{margin-top:2rem; padding:1.5rem; border-radius:14px; background:#161616; color:#FAFAF7; display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between}
+.llama-carta b{font:700 var(--s2)/1.15 var(--f-display); color:#FFD23F; display:block}
+.llama-carta .btn,.carta .btn{background:#FFD23F; color:#161616; border-color:#FFD23F}
+@media (max-width:900px){ .carta .wrap{grid-template-columns:1fr; gap:2rem} }
+</style>
+
+<div class="sample"><div class="wrap">Muestra de diseño · los precios son provisionales</div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Kattappi, inicio"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="lm-bg" x="4" y="4" width="92" height="92" rx="26"></rect><path class="lm-tt" d="M38 22 V76 M62 22 V76 M24 42 H76" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path class="lm-ch" d="M80 60 Q80 72 92 72 Q80 72 80 84 Q80 72 68 72 Q80 72 80 60 Z"></path></svg><span>ka<span class="tt">tt</span>appi</span></a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#apps">Apps</a><a href="#a-la-carta">App a la carta</a><a href="#como">Cómo funciona</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn" href="#contacto">Pruébala gratis</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Para negocios</p>
+        <h1 style="margin-top:.8rem">Deja de dar citas por teléfono. <span class="mark">Tu app las da por ti.</span></h1>
+        <p class="lead">Citas, presupuestos, facturas y reservas en una app hecha para tu oficio. Funciona en tu móvil y en el ordenador, y tus datos se quedan en tu propia cuenta de Google.</p>
+        <div class="ctas">
+          <a class="btn" href="#contacto">Pruébala 14 días gratis</a>
+          <a class="btn ghost" href="#apps">Ver las apps</a>
+        </div>
+        <p class="note">Sin tarjeta para la prueba. Sin comisiones por cliente.</p>
+      </div>
+
+      <figure class="hero-phones" aria-label="Tres de las apps en el móvil: uñas y pestañas, barbería y fontanería">
+        <button class="hp hp-1" type="button" data-abrir="unas"><span class="phone"><img src="capturas/unas/1-pedir-cita.jpg" alt="App de uñas y pestañas: la clienta elige el servicio para pedir cita" width="390" height="844"></span><span class="hp-tag">Uñas y pestañas</span></button>
+        <button class="hp hp-2" type="button" data-abrir="barberia"><span class="phone"><img src="capturas/barberia/3-agenda.jpg" alt="App de barbería: agenda del día con las citas de cada barbero" width="390" height="844"></span><span class="hp-tag">Barbería</span></button>
+        <button class="hp hp-3" type="button" data-abrir="fontaneria"><span class="phone"><img src="capturas/fontaneria/1-inicio.jpg" alt="App de fontanería: avisos, trabajos de hoy y cobros pendientes" width="390" height="844"></span><span class="hp-tag">Fontanería</span></button>
+        <figcaption class="hp-note">Capturas reales · pulsa una para verla por dentro</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Lo esencial">
+    <div class="wrap">
+      <div class="fact"><b>14 días gratis</b><span>La pruebas con tus clientes reales.</span></div>
+      <div class="fact"><b>Tus datos son tuyos</b><span>Se guardan en tu cuenta de Google.</span></div>
+      <div class="fact"><b>Sin comisiones</b><span>Ni por cita ni por cliente nuevo.</span></div>
+      <div class="fact"><b>Hablas con quien la hizo</b><span>Soporte directo, sin centralitas.</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="apps">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Las apps</p>
+        <h2>Una app pensada para cada oficio</h2>
+        <p>No es un programa genérico que tienes que adaptar. Cada una viene con los servicios, precios y avisos típicos de tu sector, y lo cambias todo desde Ajustes.</p>
+      </div>
+
+      <div class="sector">
+        <div class="side"><h3>Belleza</h3><p>Citas online las 24 horas y clientes que vuelven solos.</p>
+          <div class="phone mini"><img src="capturas/unas/3-agenda.jpg" alt="Agenda de un centro de uñas con las citas del día" width="390" height="844" loading="lazy"></div></div>
+        <div class="cards">
+          <article class="card" data-galeria="barberia"><h4>Barbería</h4><p class="for">Para barberías de 1 a 3 sillones</p>
+            <ul><li>Página para pedir cita sin llamar</li><li>El cliente elige barbero o «el que esté libre»</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Aviso de cada cita nueva</li><li>Caja con cobros, propinas y cierre del día</li><li><span>Facturas a clientes en PDF <span class="tier">Opcional</span></span></li></ul>
+            <button class="ver" type="button" data-abrir="barberia">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
+          <article class="card" data-galeria="peluqueria"><h4>Peluquería</h4><p class="for">Para salones de peluquería</p>
+            <ul><li>Página para pedir cita sin llamar</li><li>Servicios con su duración y precio</li><li>Agenda del equipo con acceso propio</li><li>Aviso «¿Te toca ya?» cuando el cliente debería volver</li><li>Bloqueo de vacaciones y huecos</li><li>Caja con cobros, propinas y cierre del día</li><li><span>Facturas a clientes en PDF <span class="tier">Opcional</span></span></li></ul>
+            <button class="ver" type="button" data-abrir="peluqueria">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
+          <article class="card" data-galeria="unas"><h4>Uñas y pestañas</h4><p class="for">Para centros de manicura y pestañas</p>
+            <ul><li>Página para pedir cita sin llamar</li><li>22 servicios ya preparados</li><li>Aviso automático cuando toca el relleno</li><li>Citas desde Instagram o WhatsApp con un enlace</li><li>Recordatorios por email</li><li>Caja con cobros, propinas y cierre del día</li><li><span>Facturas a clientes en PDF <span class="tier">Opcional</span></span></li></ul>
+            <button class="ver" type="button" data-abrir="unas">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
+        </div>
+      </div>
+
+      <div class="sector">
+        <div class="side"><h3>Oficios</h3><p>Del aviso o la llegada del coche a la factura, sin papeles.</p>
+          <div class="phone mini"><img src="capturas/electricidad/1-inicio.jpg" alt="Inicio de la app de electricidad con avisos, trabajos de hoy y cobros" width="390" height="844" loading="lazy"></div></div>
+        <div class="cards">
+          <article class="card" data-galeria="fontaneria"><h4>Fontanería</h4><p class="for">Para autónomos y empresas</p>
+            <ul><li>Página para pedir cita sin llamar</li><li>Presupuestos en PDF que el cliente acepta y firma desde el móvil</li><li>Parte de trabajo con firma en pantalla</li><li><span>Facturas con numeración correlativa e informe trimestral de IVA e IRPF</span></li><li>Recordatorios de presupuestos y facturas sin cobrar</li></ul>
+            <button class="ver" type="button" data-abrir="fontaneria">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
+          <article class="card" data-galeria="electricidad"><h4>Electricidad</h4><p class="for">Para instaladores y electricistas</p>
+            <ul><li>Página para pedir cita sin llamar</li><li>Lo mismo que la de fontanería, con categorías y precios de electricidad</li><li><span>Facturas con numeración correlativa, cobros e informe trimestral de IVA e IRPF</span></li><li>Revisiones periódicas con aviso al cliente</li><li>Resumen del día a las 8</li></ul>
+            <button class="ver" type="button" data-abrir="electricidad">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
+          <article class="card" data-galeria="taller"><h4>Taller mecánico</h4><p class="for">Para talleres de coches</p>
+            <ul><li>Recibir un coche por la matrícula en un minuto, con resguardo de depósito y firma del cliente</li><li>Agenda de los mecánicos con la duración de cada trabajo y los huecos libres</li><li>Asignación automática: la app dice cuándo estará listo el coche para avisar al cliente</li><li>Aviso de «coche listo» por WhatsApp en un toque</li><li>Presupuestos que el cliente firma desde el móvil</li><li><span>Facturas con mano de obra y recambios por separado y garantía de 3 meses o 2.000 km</span></li><li>Recordatorios de mantenimiento e ITV</li><li>Página para pedir cita sin llamar</li></ul>
+            <button class="ver" type="button" data-abrir="taller">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
+        </div>
+      </div>
+
+      <div class="sector">
+        <div class="side"><h3>Alojamiento</h3><p>Para hoteles, hostales y casas rurales.</p>
+          <div class="phone mini"><img src="capturas/hotel/4-checkin.jpg" alt="Check-in del hotel con el botón para escanear el documento" width="390" height="844" loading="lazy"></div></div>
+        <div class="cards">
+          <article class="card" data-galeria="hotel"><h4>Hotel</h4>
+            <ul><li>Check-in con escáner propio, sin hacer fotos: lee DNI, NIE y pasaportes en el mismo móvil o tablet</li><li>Parte de viajeros a la policía (SES.HOSPEDAJES) con un botón</li><li>Asignación automática de habitaciones con un solo botón</li><li>Planning de habitaciones por días</li><li>Reservas y recepción en una misma pantalla</li><li><span>Facturas de cada reserva en PDF, con rectificativas</span></li><li>Cierre de caja con resumen diario por email</li><li>Vista para el dueño y vista para recepción</li></ul>
+            <button class="ver" type="button" data-abrir="hotel">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
+        </div>
+      </div>
+
+      <div class="llama-carta"><div><b>¿Tu negocio no está aquí?</b>Cuéntame qué necesitas y te preparo una app a tu medida.</div><a class="btn" href="#a-la-carta">App a la carta</a></div>
+    </div>
+  </section>
+
+  <section class="block" id="por-dentro">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Por dentro</p>
+        <h2>Así se ven en el móvil, la tablet y el ordenador</h2>
+        <p>Elige una app y pasa sus pantallas una a una: agenda, caja, presupuestos, facturas, el check-in con escáner… Puedes verlas en el móvil, en la tablet o en el ordenador. Son capturas reales con datos de ejemplo.</p>
+      </div>
+      <div class="picker">
+        <button class="pick" type="button" data-abrir="barberia"><span class="phone"><img src="capturas/barberia/3-agenda.jpg" alt="" width="390" height="844" loading="lazy"></span><span><span class="gal-emoji" aria-hidden="true">💈</span>Barbería</span><small>Móvil, tablet y ordenador</small></button>
+        <button class="pick" type="button" data-abrir="peluqueria"><span class="phone"><img src="capturas/peluqueria/3-agenda.jpg" alt="" width="390" height="844" loading="lazy"></span><span><span class="gal-emoji" aria-hidden="true">💇‍♀️</span>Peluquería</span><small>Móvil, tablet y ordenador</small></button>
+        <button class="pick" type="button" data-abrir="unas"><span class="phone"><img src="capturas/unas/1-pedir-cita.jpg" alt="" width="390" height="844" loading="lazy"></span><span><span class="gal-emoji" aria-hidden="true">💅</span>Uñas y pestañas</span><small>Móvil, tablet y ordenador</small></button>
+        <button class="pick" type="button" data-abrir="fontaneria"><span class="phone"><img src="capturas/fontaneria/1-inicio.jpg" alt="" width="390" height="844" loading="lazy"></span><span><span class="gal-emoji" aria-hidden="true">🔧</span>Fontanería</span><small>Móvil, tablet y ordenador</small></button>
+        <button class="pick" type="button" data-abrir="electricidad"><span class="phone"><img src="capturas/electricidad/1-inicio.jpg" alt="" width="390" height="844" loading="lazy"></span><span><span class="gal-emoji" aria-hidden="true">⚡</span>Electricidad</span><small>Móvil, tablet y ordenador</small></button>
+        <button class="pick" type="button" data-abrir="taller"><span class="phone"><img src="capturas/taller/2-agenda.jpg" alt="" width="390" height="844" loading="lazy"></span><span><span class="gal-emoji" aria-hidden="true">🚗</span>Taller mecánico</span><small>Móvil, tablet y ordenador</small></button>
+        <button class="pick" type="button" data-abrir="hotel"><span class="phone"><img src="capturas/hotel/4-checkin.jpg" alt="" width="390" height="844" loading="lazy"></span><span><span class="gal-emoji" aria-hidden="true">🛎️</span>Hotel</span><small>Móvil, tablet y ordenador</small></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block carta" id="a-la-carta">
+    <div class="wrap">
+      <div>
+        <div class="head" style="margin:0">
+          <p class="eyebrow">App a la carta</p>
+          <h2>Cuéntame qué app necesitas</h2>
+          <p>Si ninguna te encaja, te la hago a tu medida. Responde lo que sepas: no hace falta saber de informática.</p>
+        </div>
+        <ol><li><b>Rellenas el formulario.</b> Son unos cinco minutos.</li><li><b>Hablamos.</b> Aclaramos las dudas.</li><li><b>Recibes una propuesta.</b> Con lo que hará la app, el plazo y el precio.</li><li><b>Tú decides.</b> Pedir la propuesta no te compromete a nada.</li></ol>
+      </div>
+      <form id="form-carta" novalidate><div hidden><input id="k-web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+        <p class="grupo">1. Tu negocio</p>
+        <div class="row2">
+          <label for="k-nombre">Tu nombre *<input id="k-nombre" name="nombre" autocomplete="name"></label>
+          <label for="k-negocio">Nombre del negocio *<input id="k-negocio" name="negocio" autocomplete="organization"></label>
+        </div>
+        <div class="row2">
+          <label for="k-sector">¿A qué te dedicas? *<input id="k-sector" name="sector" placeholder="Ej.: taller mecánico"></label>
+          <label for="k-equipo">¿Cuántas personas la usarían?<select id="k-equipo" name="equipo"><option value="">Elige una</option><option>Solo yo</option><option>De 2 a 5</option><option>De 6 a 15</option><option>Más de 15</option></select></label>
+        </div>
+        <p class="grupo">2. Qué tiene que hacer</p>
+        <label for="k-problema">¿Qué quieres resolver con la app? *<textarea id="k-problema" name="problema" placeholder="Ej.: pierdo avisos porque los apunto en papel"></textarea></label>
+        <fieldset><legend>Marca lo que necesitas</legend><div class="radios"><label for="k-funciones-0"><input id="k-funciones-0" type="checkbox" name="funciones" value="Citas o reservas">Citas o reservas</label><label for="k-funciones-1"><input id="k-funciones-1" type="checkbox" name="funciones" value="Fichas de clientes">Fichas de clientes</label><label for="k-funciones-2"><input id="k-funciones-2" type="checkbox" name="funciones" value="Presupuestos">Presupuestos</label><label for="k-funciones-3"><input id="k-funciones-3" type="checkbox" name="funciones" value="Facturas">Facturas</label><label for="k-funciones-4"><input id="k-funciones-4" type="checkbox" name="funciones" value="Caja y cobros">Caja y cobros</label><label for="k-funciones-5"><input id="k-funciones-5" type="checkbox" name="funciones" value="Partes de trabajo">Partes de trabajo</label><label for="k-funciones-6"><input id="k-funciones-6" type="checkbox" name="funciones" value="Firma en pantalla">Firma en pantalla</label><label for="k-funciones-7"><input id="k-funciones-7" type="checkbox" name="funciones" value="Almacén y productos">Almacén y productos</label><label for="k-funciones-8"><input id="k-funciones-8" type="checkbox" name="funciones" value="Turnos del equipo">Turnos del equipo</label><label for="k-funciones-9"><input id="k-funciones-9" type="checkbox" name="funciones" value="Avisos y recordatorios">Avisos y recordatorios</label><label for="k-funciones-10"><input id="k-funciones-10" type="checkbox" name="funciones" value="Fotos y documentos">Fotos y documentos</label><label for="k-funciones-11"><input id="k-funciones-11" type="checkbox" name="funciones" value="Informes">Informes</label><label for="k-funciones-12"><input id="k-funciones-12" type="checkbox" name="funciones" value="Página para clientes">Página para clientes</label><label for="k-funciones-13"><input id="k-funciones-13" type="checkbox" name="funciones" value="Otra cosa">Otra cosa</label></div></fieldset>
+        <label for="k-ahora">¿Cómo lo haces ahora?<textarea id="k-ahora" name="ahora" placeholder="Ej.: libreta, Excel, WhatsApp u otro programa"></textarea></label>
+        <label for="k-dia">Cuéntame un día normal, paso a paso<textarea id="k-dia" name="dia" placeholder="Ej.: llama un cliente, apunto la avería, mando a un compañero…"></textarea></label>
+        <label for="k-datos">¿Qué datos quieres guardar?<textarea id="k-datos" name="datos" placeholder="Ej.: nombre, teléfono, matrícula, fecha y precio"></textarea></label>
+        <p class="grupo">3. Cómo la usarás</p>
+        <fieldset><legend>¿Quién la usará?</legend><div class="radios"><label for="k-usuarios-0"><input id="k-usuarios-0" type="checkbox" name="usuarios" value="Yo">Yo</label><label for="k-usuarios-1"><input id="k-usuarios-1" type="checkbox" name="usuarios" value="Mi equipo">Mi equipo</label><label for="k-usuarios-2"><input id="k-usuarios-2" type="checkbox" name="usuarios" value="Mis clientes">Mis clientes</label></div></fieldset>
+        <fieldset><legend>¿Dónde?</legend><div class="radios"><label for="k-donde-0"><input id="k-donde-0" type="checkbox" name="donde" value="Móvil">Móvil</label><label for="k-donde-1"><input id="k-donde-1" type="checkbox" name="donde" value="Tablet">Tablet</label><label for="k-donde-2"><input id="k-donde-2" type="checkbox" name="donde" value="Ordenador">Ordenador</label></div></fieldset>
+        <label for="k-base">¿Se parece a alguna de nuestras apps?<select id="k-base" name="base"><option>No, es distinta</option><option>Barbería</option><option>Peluquería</option><option>Uñas y pestañas</option><option>Fontanería</option><option>Electricidad</option><option>Taller mecánico</option><option>Hotel</option></select></label>
+        <label for="k-conecta">¿Tiene que conectarse con algo que ya usas?<input id="k-conecta" name="conecta" placeholder="Ej.: Google Calendar, mi web, mi programa de facturas"></label>
+        <label for="k-estilo">Logo, colores o una app que te guste<input id="k-estilo" name="estilo" placeholder="Ej.: azul y blanco, ya tengo logo"></label>
+        <p class="grupo">4. Plazo y contacto</p>
+        <div class="row2">
+          <label for="k-plazo">¿Para cuándo?<select id="k-plazo" name="plazo"><option>Sin prisa</option><option>En 1 mes</option><option>En 2 o 3 meses</option><option>Cuanto antes</option></select></label>
+          <label for="k-presu">Presupuesto aproximado (opcional)<input id="k-presu" name="presupuesto" placeholder="Ej.: 500 €"></label>
+        </div>
+        <div class="row2">
+          <label for="k-tel">Teléfono o WhatsApp<input id="k-tel" name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000"></label>
+          <label for="k-email">Email<input id="k-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.es"></label>
+        </div>
+        <fieldset><legend>¿Cómo prefieres que te contacte?</legend><div class="radios"><label for="k-contacto-0"><input id="k-contacto-0" type="radio" name="contacto" value="WhatsApp" checked>WhatsApp</label><label for="k-contacto-1"><input id="k-contacto-1" type="radio" name="contacto" value="Llamada">Llamada</label><label for="k-contacto-2"><input id="k-contacto-2" type="radio" name="contacto" value="Email">Email</label></div></fieldset>
+        <label for="k-extra">Algo más (opcional)<textarea id="k-extra" name="extra"></textarea></label>
+        <div class="rgpd" id="k-rgpd"><span><b>Información básica sobre protección de datos</b></span><span><b>Responsable:</b> <span class="hueco">[NOMBRE Y APELLIDOS DEL TITULAR]</span> (Kattappi).</span><span><b>Finalidad:</b> estudiar la app que nos pides y contestarte con una propuesta.</span><span><b>Legitimación:</b> tu consentimiento y la aplicación de medidas previas a un posible contrato.</span><span><b>Destinatarios:</b> no se ceden a terceros, salvo obligación legal. Los tratan por cuenta de Kattappi estos proveedores: Google (formularios), Resend (emails automáticos) y Zoho (correo).</span><span><b>Plazo:</b> si no contratas, 12 meses como máximo desde el último contacto.</span><span><b>Derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a hola@kattappi.com.</span><span><b>Más información:</b> <a href="#privacidad">política de privacidad</a>.</span></div>
+        <label class="acepto" for="k-acepto"><input id="k-acepto" name="acepto" type="checkbox" required><span>He leído y acepto la <a href="#privacidad">política de privacidad</a>.</span></label>
+        <div><button class="btn" type="submit">Pedir mi propuesta</button></div>
+        <p id="k-error" class="legal" style="color:var(--warn)" role="alert" hidden></p>
+        <div id="k-ok" class="sent" hidden role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="block" id="como">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2>De la prueba a usarla con clientes, en una tarde</h2>
+      </div>
+      <ol class="steps">
+        <li><b>Pide la prueba</b><p>Rellena el formulario del final. Barbería, peluquería y uñas te llegan por email en unos minutos; con las demás te escribimos.</p></li>
+        <li><b>Recibes tu app</b><p>Te llegan por email el enlace y tu código, del tipo <span class="code">QX7M-4HTA-92KP</span>.</p></li>
+        <li><b>La instalas en tu cuenta de Google</b><p>Unos minutos guiados paso a paso, con un vídeo que te lo enseña.</p></li>
+        <li><b>Decides</b><p>A los 14 días decides si te la quedas, con un pago al año. Si no te convence, no pagas nada.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="precios">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Precios</p>
+        <h2>Elige versión</h2>
+        <p>Barbería, peluquería y uñas tienen dos versiones, con o sin facturación, y puedes pasar de una a otra. En fontanería, electricidad, taller mecánico y hotel la facturación va incluida siempre.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <p class="kind">Básica</p>
+          <h3>Para organizarte</h3>
+          <div class="price"><span class="amt">— €</span><span class="per">el primer año · después — € / año</span></div>
+          <p class="tbd">Precio por decidir</p>
+          <ul><li>Toda la app: citas, trabajos o reservas, avisos y recordatorios</li><li>Caja y cobros</li><li>Mejoras y soporte incluidos</li></ul>
+        </article>
+        <article class="plan alt">
+          <p class="kind">Completa</p>
+          <h3>Con facturación</h3>
+          <div class="price"><span class="amt">— €</span><span class="per">el primer año · después — € / año</span></div>
+          <p class="tbd">Precio por decidir</p>
+          <ul><li>Todo lo de la Básica</li><li>Facturas en PDF con numeración correlativa</li><li>Facturas rectificativas y control de cobros</li><li>Informes para el gestor</li></ul>
+        </article>
+      </div>
+      <p class="plans-note" id="nota-pago">Pago anual: el primer año pagas la instalación y puesta en marcha; desde el segundo año solo el mantenimiento, que es más barato. Si no renuevas, la app se pausa hasta que renueves y tus datos se guardan. Precios sin IVA. El hotel tiene precio propio por ser una app más grande.</p>
+    </div>
+  </section>
+
+  <section class="block" id="comparar">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Antes de decidir</p>
+        <h2>Frente a las grandes plataformas</h2>
+        <p>Compara lo que pagas y lo que controlas con cada opción.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Kattappi</th><th scope="col">Plataformas grandes</th></tr></thead>
+          <tbody>
+            <tr><td>Comisión por cliente o cita</td><td class="us">Ninguna</td><td>Habitual en algunas</td></tr>
+            <tr><td>Dónde están tus datos</td><td class="us">En tu cuenta de Google</td><td>En sus servidores</td></tr>
+            <tr><td>Forma de pago</td><td class="us">Un pago al año, sin cuotas mensuales</td><td>Cuota mensual</td></tr>
+            <tr><td>Soporte</td><td class="us">Directo con quien la hizo</td><td>Centro de ayuda</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="preguntas">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Preguntas</p><h2>Lo que suelen preguntar</h2></div>
+      <div class="faq">
+        <details open><summary>¿Necesito saber de informática?</summary><p>No. Si usas WhatsApp, puedes usar la app. La instalación son unos pocos pasos guiados, y tienes un vídeo que te enseña cada uno.</p></details>
+        <details><summary>¿Funciona en el móvil?</summary><p>Sí. Se abre en el navegador del móvil, la tableta o el ordenador, y la puedes añadir a la pantalla de inicio como una app más.</p></details>
+        <details><summary>¿Dónde se guardan mis datos?</summary><p>En una hoja de cálculo de tu propia cuenta de Google. Nosotros no entramos en ella. Para comprobar tu licencia solo guardamos tu código, el identificador de tu hoja y la fecha del último uso. El escáner del hotel tampoco nos manda nada: lee el documento en el propio móvil o tablet, sin guardar ninguna foto, y los datos van a la hoja del hotel.</p></details>
+        <details><summary>¿Qué pasa si dejo de pagar?</summary><p>Si no renuevas el pago anual, la app se pausa hasta que lo hagas. Tus datos no se borran: al renovar, sigue todo como lo dejaste.</p></details>
+        <details><summary>¿Puedo pasar de la Básica a la Completa?</summary><p>Sí. La Completa es otra app: te damos una licencia nueva y te explicamos cómo hacer el cambio antes de empezar.</p></details>
+        <details><summary>¿Qué documentos lee el escáner del hotel?</summary><p>DNI y NIE españoles y pasaportes. Recepción pulsa «Escanear documento», enseña la cara de delante y después la de atrás; los datos se rellenan solos y se revisan antes de enviar el parte. No se hace ninguna foto. El código postal no viene en el DNI y se escribe a mano, igual que los carnés de conducir.</p></details>
+        <details><summary>¿Puedo cambiar los servicios y los precios?</summary><p>Sí, todo se cambia desde Ajustes: servicios, duraciones, horarios, personal, textos de los avisos y colores.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contacto">
+    <div class="wrap">
+      <div>
+        <div class="head">
+          <p class="eyebrow">Prueba gratis</p>
+          <h2>Pide tus 14 días de prueba</h2>
+          <p>Dinos qué negocio tienes. Barbería, peluquería y uñas se envían solas por email; con las demás te escribimos. Sin compromiso y sin tarjeta.</p>
+        </div>
+      </div>
+      <form id="form-prueba" novalidate><div hidden><input id="f-web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+        <div class="row2">
+          <label for="f-nombre">Tu nombre<input id="f-nombre" name="nombre" autocomplete="name" placeholder="Ej.: Laura Gómez" required></label>
+          <label for="f-negocio">Nombre del negocio<input id="f-negocio" name="negocio" autocomplete="organization" placeholder="Ej.: Peluquería Laura" required></label>
+        </div>
+        <label for="f-app">¿Qué app te interesa?
+          <select id="f-app" name="app" required>
+            <option value="">Elige una</option>
+            <option>Barbería</option><option>Peluquería</option><option>Uñas y pestañas</option>
+            <option>Fontanería</option><option>Electricidad</option><option>Taller mecánico</option><option>Hotel</option><option>Otra (cuéntamela)</option>
+          </select>
+        </label>
+        <div class="row2">
+          <label for="f-tel">Teléfono o WhatsApp<input id="f-tel" name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000"></label>
+          <label for="f-email">Email *<input id="f-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.es"></label>
+        </div>
+        <fieldset style="border:0; padding:0; margin:0; display:grid; gap:.4rem">
+          <legend style="font-weight:600; font-size:.9rem; margin-bottom:.4rem">¿Cómo prefieres que te contacte?</legend>
+          <div class="radios">
+            <label for="c-wa"><input id="c-wa" type="radio" name="contacto" value="whatsapp" checked>WhatsApp</label>
+            <label for="c-tel"><input id="c-tel" type="radio" name="contacto" value="llamada">Llamada</label>
+            <label for="c-mail"><input id="c-mail" type="radio" name="contacto" value="email">Email</label>
+          </div>
+        </fieldset>
+        <label for="f-msg">Algo más (opcional)<textarea id="f-msg" name="mensaje" placeholder="Ej.: somos dos peluqueras y ahora apuntamos las citas en una libreta"></textarea></label>
+        <div class="rgpd" id="f-rgpd"><span><b>Información básica sobre protección de datos</b></span><span><b>Responsable:</b> <span class="hueco">[NOMBRE Y APELLIDOS DEL TITULAR]</span> (Kattappi).</span><span><b>Finalidad:</b> contestar a tu solicitud y, si la pides, prepararte la prueba gratuita de la app.</span><span><b>Legitimación:</b> tu consentimiento y la aplicación de medidas previas a un posible contrato.</span><span><b>Destinatarios:</b> no se ceden a terceros, salvo obligación legal. Los tratan por cuenta de Kattappi estos proveedores: Google (formularios), Resend (emails automáticos) y Zoho (correo).</span><span><b>Plazo:</b> si no contratas, 12 meses como máximo desde el último contacto.</span><span><b>Derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a hola@kattappi.com.</span><span><b>Más información:</b> <a href="#privacidad">política de privacidad</a>.</span></div>
+        <label class="acepto" for="f-acepto"><input id="f-acepto" name="acepto" type="checkbox" required><span>He leído y acepto la <a href="#privacidad">política de privacidad</a>.</span></label>
+        <div><button class="btn" type="submit">Quiero probarla</button></div>
+        <p id="f-error" class="legal" style="color:var(--warn)" hidden></p>
+        <div id="f-ok" class="sent" hidden role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="gal" id="gal" role="dialog" aria-modal="true" aria-labelledby="gal-t" hidden>
+  <div class="gal-top">
+    <div><p id="gal-s"></p><h3 id="gal-t"></h3></div>
+    <div class="gal-disp" role="group" aria-label="Ver la app en"><button type="button" data-ver-en="movil" aria-pressed="true">Móvil</button><button type="button" data-ver-en="tablet" aria-pressed="false">Tablet</button><button type="button" data-ver-en="pc" aria-pressed="false">Ordenador</button></div>
+    <button class="gal-x" type="button" id="gal-x" aria-label="Cerrar">×</button>
+  </div>
+  <div class="gal-track" id="gal-track" tabindex="0" aria-label="Pantallas de la app"></div>
+  <div class="gal-bot">
+    <div class="gal-nav">
+      <button type="button" id="gal-prev" aria-label="Pantalla anterior">←</button>
+      <span class="gal-count" id="gal-n">1 / 6</span>
+      <button type="button" id="gal-next" aria-label="Pantalla siguiente">→</button>
+    </div>
+    <div class="gal-dots" id="gal-dots" aria-hidden="true"></div>
+    <a class="btn" id="gal-cta" href="#contacto">Probar esta app gratis</a>
+  </div>
+</div>
+
+<footer id="pie">
+  <div class="wrap">
+    <span>© 2026 Kattappi · apps para negocios · <a href="mailto:hola@kattappi.com">hola@kattappi.com</a></span>
+    <nav aria-label="Legal"><a href="#aviso-legal">Aviso legal</a><a href="#privacidad">Privacidad</a><a href="#cookies">Cookies</a><a href="#contacto">Contacto</a></nav>
+  </div>
+</footer>
+
+<section class="doc" id="aviso-legal" aria-label="Aviso legal">
+  <div class="doc-bar"><div class="wrap"><b>Aviso legal</b><a class="doc-x" href="#pie">Cerrar ×</a></div></div>
+  <div class="wrap"><div class="doc-body">
+<h2>Aviso legal</h2><p class="upd">Última actualización: 1 de diciembre de 2026</p><p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), estos son los datos del titular de esta web:</p><dl class="doc-table"><dt>Titular</dt><dd><span class="hueco">[NOMBRE Y APELLIDOS DEL TITULAR]</span></dd><dt>NIF</dt><dd><span class="hueco">[DNI / NIF]</span></dd><dt>Domicilio</dt><dd><span class="hueco">[DOMICILIO COMPLETO]</span></dd><dt>Email</dt><dd>hola@kattappi.com</dd><dt>Webs</dt><dd>kattappi.com y kattappi.es</dd><dt>Nombre comercial</dt><dd>Kattappi</dd></dl><h3>Objeto</h3><p>Esta web presenta las aplicaciones de gestión de Kattappi para negocios (citas, presupuestos, facturas y reservas) y permite pedir una prueba gratuita. Las condiciones de contratación y los precios se facilitarán por escrito antes de cualquier contratación.</p><h3>Condiciones de uso</h3><p>Al navegar por esta web aceptas usarla de forma lícita y de buena fe, sin dañar su funcionamiento ni el de terceros, y sin introducir datos falsos o de otras personas en el formulario.</p><h3>Propiedad intelectual e industrial</h3><p>El nombre y el logotipo de Kattappi, los textos, el diseño, las capturas de pantalla y el código de esta web y de las aplicaciones pertenecen a su titular. No se permite copiarlos, distribuirlos, transformarlos ni comunicarlos públicamente sin autorización escrita, salvo lo que permita la ley. Los datos que aparecen en las capturas son de ejemplo y no corresponden a personas reales.</p><h3>Responsabilidad</h3><p>El titular procura que la información de esta web sea correcta y esté actualizada, pero puede contener errores o cambiar sin aviso. No se hace responsable del mal uso que se haga de la web ni de los contenidos de webs de terceros enlazadas desde ella.</p><h3>Enlaces</h3><p>Si esta web enlaza a sitios de terceros, lo hace solo para tu comodidad: el titular no controla ni responde de su contenido.</p><h3>Legislación y jurisdicción</h3><p>Este aviso legal se rige por la legislación española. Si eres consumidor, para cualquier controversia serán competentes los juzgados de tu domicilio; en los demás casos, los del domicilio del titular.</p>
+  </div></div>
+</section>
+
+<section class="doc" id="privacidad" aria-label="Política de privacidad">
+  <div class="doc-bar"><div class="wrap"><b>Política de privacidad</b><a class="doc-x" href="#pie">Cerrar ×</a></div></div>
+  <div class="wrap"><div class="doc-body">
+<h2>Política de privacidad</h2><p class="upd">Última actualización: 3 de diciembre de 2026</p><p>Esta política explica cómo se tratan los datos personales que nos das en esta web, conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p><h3>Responsable del tratamiento</h3><dl class="doc-table"><dt>Responsable</dt><dd><span class="hueco">[NOMBRE Y APELLIDOS DEL TITULAR]</span> (Kattappi)</dd><dt>NIF</dt><dd><span class="hueco">[DNI / NIF]</span></dd><dt>Domicilio</dt><dd><span class="hueco">[DOMICILIO COMPLETO]</span></dd><dt>Email</dt><dd>hola@kattappi.com</dd></dl><h3>Qué datos tratamos</h3><p>Los que escribes en el formulario de app a la carta (tu negocio, lo que necesitas, cómo trabajas, plazo, presupuesto y contacto) y los del formulario de prueba gratuita: tu nombre, el nombre de tu negocio, la app que te interesa, tu teléfono o WhatsApp, tu email, cómo prefieres que te contactemos y lo que quieras contarnos. También los que nos mandes si nos escribes a hola@kattappi.com. No pedimos datos especialmente protegidos: no los incluyas en el mensaje.</p><p><b>Visitas a la web:</b> usamos un contador propio. Anota la fecha y la hora, las secciones, fotos, preguntas y botones que se usan, el tiempo y hasta dónde se baja en la página, si se empieza o se envía un formulario (no lo que escribes en él), la app elegida al enviarlo, la web o el enlace desde el que llegas y si usas móvil, tablet u ordenador. También usa un número al azar que cambia cada vez que se carga la página. El contador no usa cookies, no guarda nada en tu aparato y no anota tu nombre, tu email ni tu dirección IP. Google, que recibe esta información, sí ve la dirección IP desde la que llega.</p><p>Si usas una app, también guardamos tu código de licencia, el identificador de tu hoja de Google, la fecha de activación y la del último uso.</p><h3>Para qué los usamos</h3><ul><li>Contestar a tu solicitud o consulta.</li><li>Estudiar la app a la carta que nos pidas y prepararte una propuesta.</li><li>Prepararte y enviarte la prueba gratuita de la app que hayas pedido, con su enlace y su código, y evitar que se pida más de una vez.</li><li>Saber cuánta gente visita la web y qué partes interesan, para mejorarla.</li><li>Si después contratas, gestionar la relación contigo (instalación, soporte y facturación).</li></ul><p>No usamos tus datos para enviarte publicidad ni para elaborar perfiles, y no tomamos decisiones automatizadas con efectos legales sobre ti. La prueba gratuita sí se envía de forma automática, y se comprueba que tu email o teléfono no haya tenido otra; si crees que hay un error, escríbenos.</p><h3>Base legal</h3><ul><li>Tu <b>consentimiento</b>, que das al marcar la casilla del formulario o al escribirnos (art. 6.1.a RGPD). Puedes retirarlo cuando quieras.</li><li>La aplicación, a petición tuya, de <b>medidas previas a un contrato</b> y, si contratas, la ejecución del contrato (art. 6.1.b RGPD).</li><li>Nuestro <b>interés legítimo</b> en saber cómo se usa la web para mejorarla, con los mínimos datos posibles (art. 6.1.f RGPD). Puedes oponerte: si activas en tu navegador «No rastrear» (Do Not Track) o Global Privacy Control, el contador no se enciende.</li><li>El cumplimiento de <b>obligaciones legales</b>, por ejemplo fiscales, si llegas a ser cliente (art. 6.1.c RGPD).</li></ul><h3>Cuánto tiempo los guardamos</h3><p>Si no llegas a contratar, borramos tus datos como máximo 12 meses después del último contacto, o antes si nos lo pides. Si contratas, los guardamos mientras dure la relación y, después, durante los plazos que exige la ley (por ejemplo, la normativa fiscal).</p><p>Los datos del contador de visitas los borramos como máximo a los 12 meses.</p><h3>Quién más puede acceder a ellos</h3><p>No cedemos tus datos a terceros, salvo obligación legal. Para prestar el servicio usamos proveedores que solo los tratan por nuestra cuenta y siguiendo nuestras instrucciones (encargados del tratamiento):</p><ul><li><b>Google:</b> recibe y guarda los formularios, las licencias y los datos del contador de visitas en hojas de cálculo. Al recibirlos ve la dirección IP desde la que llegan.</li><li><b>Resend:</b> envía los emails automáticos: la app de prueba y los avisos que recibimos de los formularios.</li><li><b>Alojamiento de la web:</b> <span class="hueco">[PROVEEDOR DEL ALOJAMIENTO]</span>.</li><li>Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En ese caso debe haber garantías del RGPD, como las cláusulas contractuales tipo de la Comisión Europea o el Marco de Privacidad de Datos UE-EE. UU.</li><li><b>Correo electrónico:</b> Zoho Mail, con los datos alojados en la Unión Europea.</li><li><b>Tipografías:</b> al cargar la página, tu navegador descarga las letras desde Google Fonts, lo que comunica a Google tu dirección IP. No instala cookies.</li><li><b>WhatsApp:</b> solo si eliges que te contactemos por WhatsApp, la conversación se hará en esa aplicación, sujeta a su propia política de privacidad.</li></ul><h3>Tus derechos</h3><p>Puedes pedir en cualquier momento el <b>acceso</b> a tus datos, su <b>rectificación</b> o <b>supresión</b>, la <b>limitación</b> de su tratamiento, <b>oponerte</b> a él y la <b>portabilidad</b> de tus datos, así como <b>retirar tu consentimiento</b>. Escribe a <b>hola@kattappi.com</b> indicando qué derecho quieres ejercer; te contestaremos en el plazo de un mes. Si crees que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p><h3>Menores</h3><p>Esta web se dirige a negocios. No está pensada para menores de 14 años, y no tratamos a sabiendas sus datos.</p><h3>Seguridad</h3><p>Aplicamos medidas técnicas y organizativas adecuadas para proteger tus datos frente a pérdidas, accesos no autorizados o usos indebidos.</p><h3>Datos de tus clientes dentro de las apps</h3><p>Los datos de tu negocio y de tus clientes se guardan en tu propia cuenta de Google. Tú eres el responsable de esos datos ante tus clientes.</p><p><b>Escáner del hotel:</b> lee el documento en el propio móvil, tablet u ordenador. No se guarda ninguna foto. La imagen y los datos del documento no se envían a nosotros ni a ningún proveedor de lectura: los datos pasan a la app y se guardan en la cuenta de Google del hotel. El hotel los envía al Ministerio del Interior cuando pulsa el botón del parte de viajeros. Para funcionar, el escáner descarga su programa desde nuestra página, alojada en GitHub, que recibe la dirección IP del aparato, pero nunca el documento ni sus datos.</p>
+  </div></div>
+</section>
+
+<section class="doc" id="cookies" aria-label="Política de cookies">
+  <div class="doc-bar"><div class="wrap"><b>Política de cookies</b><a class="doc-x" href="#pie">Cerrar ×</a></div></div>
+  <div class="wrap"><div class="doc-body">
+<h2>Política de cookies</h2><p class="upd">Última actualización: 3 de diciembre de 2026</p><p>Las cookies son pequeños archivos que algunas webs guardan en tu navegador para recordarte o medir visitas.</p><h3>Esta web no usa cookies</h3><p>Kattappi no instala cookies propias ni de terceros: ni de análisis, ni de publicidad, ni de redes sociales. Por eso no te mostramos un aviso para aceptarlas.</p><h3>Contador de visitas</h3><p>Contamos las visitas con un contador propio que no usa cookies ni guarda nada en tu aparato. Qué anota y cómo evitarlo está en la <a href="#privacidad">política de privacidad</a>.</p><h3>Contenido de terceros</h3><p>La web carga las tipografías desde Google Fonts, que no instala cookies, aunque tu navegador comunica tu dirección IP a Google al descargarlas (más detalles en la <a href="#privacidad">política de privacidad</a>).</p><h3>Si cambia</h3><p>Si en el futuro usamos cookies que no sean estrictamente necesarias, te pediremos permiso antes de instalarlas y actualizaremos esta página.</p><h3>Cómo gestionar las cookies en tu navegador</h3><p>Puedes ver y borrar las cookies de cualquier web desde la configuración de privacidad de tu navegador (Chrome, Safari, Firefox o Edge).</p>
+  </div></div>
+</section>
+
+<script>
+/* Contador propio: sin cookies, sin guardar nada en el aparato y sin datos personales. Vacío = no cuenta. */
+var ACTIVIDAD_URL = '';
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (!ACTIVIDAD_URL || q.has('yo') || navigator.doNotTrack === '1' || navigator.globalPrivacyControl || navigator.webdriver) return;
+  var al = new Uint32Array(3); crypto.getRandomValues(al);
+  var id = Array.prototype.map.call(al, function (x) { return x.toString(36); }).join('').padEnd(10, '0').slice(0, 14), cola = [], vistos = {}, seg = 0, desde = document.hidden ? 0 : Date.now(), hasta = 0, listo = false, total = 0;
+  var de = ''; try { var r = new URL(document.referrer).hostname.replace(/^www\./, ''); if (r && r !== location.hostname.replace(/^www\./, '')) de = r; } catch (e) {}
+  var k = (q.get('k') || q.get('utm_source') || '').toLowerCase(); if (!/^[a-z0-9-]{1,40}$/.test(k)) k = '';
+  var ap = innerWidth < 700 ? 'movil' : innerWidth < 1100 ? 'tablet' : 'pc';
+  function ev(t, d, una) { d = String(d || '').slice(0, 90); var c = t + '|' + d; if (una && vistos[c]) return; vistos[c] = 1; if (total++ < 150) cola.push([t, d]); }
+  function manda() {
+    if (!listo || !cola.length) return;
+    var s = JSON.stringify({v: id, de: de, k: k, ap: ap, ev: cola.splice(0, 50)});
+    try { if (navigator.sendBeacon && navigator.sendBeacon(ACTIVIDAD_URL, s)) return; } catch (e) {}
+    try { fetch(ACTIVIDAD_URL, {method: 'POST', body: s, keepalive: true, mode: 'no-cors'}).catch(function () {}); } catch (e) {}
+  }
+  window.kActividad = function (t, d) { ev(t, d); manda(); };
+  ev('visita', '', true);
+  setTimeout(function () { listo = true; manda(); }, 2500);          // quien se va antes de 2,5 s (o un robot) no cuenta
+  setInterval(manda, 30000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) { desde = Date.now(); return; }
+    if (desde) { seg += (Date.now() - desde) / 1000; desde = 0; }
+    ev('tiempo', Math.min(3600, Math.round(seg))); ev('hasta', hasta); manda();
+  });
+  addEventListener('scroll', function () { var h = document.documentElement.scrollHeight - innerHeight; if (h > 0) hasta = Math.max(hasta, Math.min(100, Math.round(scrollY / h * 100))); }, {passive: true});
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { ev('seccion', x.target.id, true); io.unobserve(x.target); } }); }, {rootMargin: '-35% 0px -35% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function (s) { io.observe(s); });
+  }
+  var gal = document.getElementById('gal');
+  if (gal && window.MutationObserver) {
+    new MutationObserver(function () { if (!gal.hidden) { ev('galeria', gal.getAttribute('data-app')); } }).observe(gal, {attributes: true, attributeFilter: ['hidden']});
+    if (!gal.hidden) ev('galeria', gal.getAttribute('data-app'));
+    var n = document.getElementById('gal-n');
+    if (n) new MutationObserver(function () { if (!gal.hidden) ev('foto', gal.getAttribute('data-app') + ' ' + (parseInt(n.textContent, 10) || 1), true); }).observe(n, {childList: true, characterData: true, subtree: true});
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('a,button,[data-ver-en]'); if (!t) return;
+    var h = t.getAttribute('href') || '', x;
+    if (t.id === 'gal-cta') ev('probar', gal.getAttribute('data-app'));
+    else if ((x = t.getAttribute('data-ver-en'))) ev('verEn', x);
+    else if (/^mailto:/.test(h)) ev('email', '');
+    else if (/^#(aviso-legal|privacidad|cookies)$/.test(h)) ev('legal', h.slice(1));
+    else if (h.charAt(0) === '#' && h.length > 1) ev('boton', t.textContent.replace(/[^\wáéíóúüñÁÉÍÓÚÜÑ¿?,. ]/g, ' ').replace(/\s+/g, ' ').trim());
+  }, true);
+  document.addEventListener('toggle', function (e) { if (e.target.tagName === 'DETAILS' && e.target.open) { var s = e.target.querySelector('summary'); if (s) ev('pregunta', s.textContent.trim(), true); } }, true);
+  ['prueba', 'carta'].forEach(function (f) { var x = document.getElementById('form-' + f); if (x) x.addEventListener('input', function () { ev('empieza', f, true); }); });
+})();
+</script>
+<script>
+/* Dirección que recibe los formularios. Vacía = muestra (no se envía nada). */
+var ENVIO_URL = 'https://script.google.com/macros/s/AKfycbzjPqDKi1zA7J90pe8m88P5vY7AZ2hQKgTG-Sk4_Ndc2b-Yz35LSd3m6aT4GDZPyZcr/exec';
+(function () {
+  function prepara(tipo, pre, obligatorios) {
+    var f = document.getElementById('form-' + tipo), err = document.getElementById(pre + '-error'), ok = document.getElementById(pre + '-ok'), b = f.querySelector('[type=submit]'), ocupado = false;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); if (ocupado) return;
+      var d = {tipo: tipo}, falta = [];
+      new FormData(f).forEach(function (v, k) { if (k === 'funciones' || k === 'usuarios' || k === 'donde') (d[k] = d[k] || []).push(v); else d[k] = String(v).trim(); });
+      d.acepto = f.acepto.checked;
+      obligatorios.forEach(function (o) { if (!d[o[0]]) falta.push(o[1]); });
+      if (tipo === 'carta' && !d.telefono && !d.email) falta.push('un teléfono o un email');
+      if (!d.acepto) falta.push('aceptar la política de privacidad');
+      ok.hidden = true; err.hidden = true;
+      if (falta.length) return mal('Falta: ' + falta.join(', ') + '.');
+      if (d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.email)) return mal('Revisa el email: parece que tiene un error.');
+      var gracias = 'Gracias, ' + d.nombre.split(' ')[0] + '. ';
+      if (!ENVIO_URL) return bien(gracias + '(Esto es una muestra: no se ha enviado nada.)');
+      ocupado = true; b.disabled = true; b.textContent = 'Enviando…';
+      fetch(ENVIO_URL, {method: 'POST', body: JSON.stringify(d)}).then(function (r) { return r.json(); }).then(function (r) {
+        if (!r.ok) return mal(r.motivo || 'No se ha podido enviar.');
+        bien(gracias + (r.estado === 'enviada' ? 'Te hemos enviado la app a ' + d.email + '. Si no la ves, mira en correo no deseado.' : 'Lo hemos recibido y te escribiremos.'));
+        if (window.kActividad) kActividad('envia', tipo + (d.app ? ' ' + d.app : ''));
+        f.reset();
+      }).catch(function () { mal('No sabemos si se ha enviado. Escríbenos a hola@kattappi.com.'); })
+        .then(function () { ocupado = false; b.disabled = false; b.textContent = texto; });
+    });
+    var texto = b.textContent;
+    function mal(t) { err.textContent = t; err.hidden = false; if (window.kActividad) kActividad('falla', tipo); }
+    function bien(t) { ok.textContent = t; ok.hidden = false; }
+  }
+  prepara('prueba', 'f', [['nombre', 'tu nombre'], ['negocio', 'el nombre del negocio'], ['app', 'qué app te interesa'], ['email', 'tu email']]);
+  prepara('carta', 'k', [['nombre', 'tu nombre'], ['negocio', 'el nombre del negocio'], ['sector', 'a qué te dedicas'], ['problema', 'qué quieres resolver']]);
+})();
+</script>
+<script>
+/* Galerías: pantallas reales de cada app (capturas/<app>/). */
+var GAL = {"barberia": {"nombre": "Barbería", "sector": "Belleza", "fotos": [{"img": "capturas/barberia/1-pedir-cita.jpg", "t": "Pedir cita sin llamar", "x": "Tu cliente elige el servicio desde el móvil, a cualquier hora, con su duración y su precio."}, {"img": "capturas/barberia/2-elegir-hora.jpg", "t": "Con quién y a qué hora", "x": "Elige barbero o «me da igual» y solo ve los huecos libres de verdad."}, {"img": "capturas/barberia/3-agenda.jpg", "t": "La agenda del día", "x": "Las citas de cada barbero en columnas, con lo previsto en caja del día."}, {"img": "capturas/barberia/4-cita.jpg", "t": "Ficha de la cita", "x": "Llamar o escribir por WhatsApp, cambiar la cita, marcar «no vino» o cobrar."}, {"img": "capturas/barberia/5-caja.jpg", "t": "Caja y cierre del día", "x": "Cobros, propinas y forma de pago, con el cierre de caja y el cuadre del efectivo."}, {"img": "capturas/barberia/6-ajustes.jpg", "t": "Todo se cambia en Ajustes", "x": "Servicios, precios, barberos, horarios y festivos, sin tocar nada técnico."}]}, "peluqueria": {"nombre": "Peluquería", "sector": "Belleza", "fotos": [{"img": "capturas/peluqueria/1-pedir-cita.jpg", "t": "Pedir cita sin llamar", "x": "Corte, tinte, mechas… cada servicio con su duración y su precio."}, {"img": "capturas/peluqueria/2-elegir-hora.jpg", "t": "Con quién y a qué hora", "x": "La clienta elige profesional o «me da igual» y ve los huecos libres."}, {"img": "capturas/peluqueria/3-agenda.jpg", "t": "La agenda del salón", "x": "Las citas de cada profesional en columnas, de un vistazo."}, {"img": "capturas/peluqueria/4-cita.jpg", "t": "Ficha de la cita", "x": "Contactar, cambiar, marcar como atendida o cobrar en un toque."}, {"img": "capturas/peluqueria/5-caja.jpg", "t": "Caja y cierre del día", "x": "Cobros de servicios y productos, propinas y cierre con cuadre."}, {"img": "capturas/peluqueria/6-informes.jpg", "t": "Informes", "x": "Lo cobrado por día, semana, mes o año, por profesional y lo más vendido."}]}, "unas": {"nombre": "Uñas y pestañas", "sector": "Belleza", "fotos": [{"img": "capturas/unas/1-pedir-cita.jpg", "t": "22 servicios preparados", "x": "Manicura, gel, acrílicas, pestañas… listos para reservar desde Instagram o WhatsApp."}, {"img": "capturas/unas/2-elegir-hora.jpg", "t": "Elegir día y hora", "x": "Solo aparecen los huecos en los que cabe el servicio elegido."}, {"img": "capturas/unas/3-agenda.jpg", "t": "Agenda del centro", "x": "Las citas de cada profesional del día."}, {"img": "capturas/unas/4-cita.jpg", "t": "Ficha de la cita", "x": "Contactar con la clienta, cambiar la cita o cobrarla."}, {"img": "capturas/unas/5-caja.jpg", "t": "Caja del día", "x": "Cobros, propinas y cierre de caja."}, {"img": "capturas/unas/6-informes.jpg", "t": "Informes", "x": "Lo cobrado por periodo y por profesional, y los servicios que más se venden."}]}, "fontaneria": {"nombre": "Fontanería", "sector": "Oficios", "fotos": [{"img": "capturas/fontaneria/1-inicio.jpg", "t": "Inicio del día", "x": "Avisos nuevos, trabajos de hoy, presupuestos esperando y lo pendiente de cobro."}, {"img": "capturas/fontaneria/2-trabajos.jpg", "t": "Trabajos", "x": "Todos los trabajos por estado, con la dirección y la urgencia."}, {"img": "capturas/fontaneria/3-trabajo.jpg", "t": "Ficha del trabajo", "x": "Materiales, horas, fotos y parte firmado por el cliente en el móvil."}, {"img": "capturas/fontaneria/4-presupuestos.jpg", "t": "Presupuestos", "x": "En PDF; el cliente los acepta y firma desde su móvil."}, {"img": "capturas/fontaneria/5-facturas.jpg", "t": "Facturas", "x": "Numeración correlativa, cobros e informe trimestral de IVA e IRPF."}, {"img": "capturas/fontaneria/6-pedir.jpg", "t": "Página para tus clientes", "x": "Piden un servicio sin llamar y te llega como aviso nuevo."}]}, "electricidad": {"nombre": "Electricidad", "sector": "Oficios", "fotos": [{"img": "capturas/electricidad/1-inicio.jpg", "t": "Inicio del día", "x": "Avisos, trabajos de hoy, presupuestos y cobros pendientes."}, {"img": "capturas/electricidad/2-trabajos.jpg", "t": "Trabajos", "x": "Instalaciones, averías y revisiones por estado."}, {"img": "capturas/electricidad/3-trabajo.jpg", "t": "Ficha del trabajo", "x": "Materiales, datos técnicos y parte con firma del cliente."}, {"img": "capturas/electricidad/4-presupuestos.jpg", "t": "Presupuestos", "x": "Con la lista de precios de electricidad; el cliente acepta desde el móvil."}, {"img": "capturas/electricidad/5-clientes.jpg", "t": "Clientes", "x": "Cada cliente con su historial de trabajos, presupuestos y facturas."}, {"img": "capturas/electricidad/6-pedir.jpg", "t": "Página para tus clientes", "x": "Piden un servicio sin llamar y te llega como aviso nuevo."}]}, "taller": {"nombre": "Taller mecánico", "sector": "Oficios", "fotos": [{"img": "capturas/taller/1-taller.jpg", "t": "El taller de un vistazo", "x": "Busca por matrícula, recibe un coche en un toque y mira cada coche por estado: recibido, esperando el OK, reparando, esperando piezas y listo."}, {"img": "capturas/taller/2-agenda.jpg", "t": "Agenda de los mecánicos", "x": "Cada mecánico en su columna con sus trabajos por horas, los huecos libres en verde y lo que le queda libre hoy."}, {"img": "capturas/taller/3-recibir.jpg", "t": "Recibir un coche", "x": "Matrícula, kilómetros, combustible, daños y lo que pide el cliente con un toque; firma en pantalla y resguardo de depósito."}, {"img": "capturas/taller/4-asignar.jpg", "t": "Asignar automáticamente", "x": "Mete el coche en el primer hueco libre y te dice cuándo estará listo, para avisar al cliente por WhatsApp antes de que pregunte."}, {"img": "capturas/taller/5-orden.jpg", "t": "Orden de reparación", "x": "Estado, diagnóstico, horas, recambios y mano de obra; de aquí salen el presupuesto y la factura."}, {"img": "capturas/taller/6-presupuestos.jpg", "t": "Presupuestos que se firman en el móvil", "x": "Por WhatsApp o email; el cliente lo acepta con su firma y la orden pasa sola a «Reparando»."}, {"img": "capturas/taller/7-facturas.jpg", "t": "Facturas", "x": "Mano de obra y recambios por separado, garantía de 3 meses o 2.000 km y lo pendiente de cobro."}, {"img": "capturas/taller/8-pedir-cita.jpg", "t": "Página para pedir cita", "x": "Tus clientes piden cita desde el móvil con la matrícula y lo que le pasa al coche."}]}, "hotel": {"nombre": "Hotel", "sector": "Alojamiento", "fotos": [{"img": "capturas/hotel/1-reservas.jpg", "t": "Reservas", "x": "Las de los emails entran solas; quién llega, quién sale y qué falta asignar."}, {"img": "capturas/hotel/2-habitaciones.jpg", "t": "Habitaciones", "x": "Ocupación del día con tipo, cama y vistas de cada habitación."}, {"img": "capturas/hotel/3-ficha.jpg", "t": "Ficha de la reserva", "x": "Estados, habitación, cobros, factura y parte de viajeros."}, {"img": "capturas/hotel/4-checkin.jpg", "t": "Check-in con escáner", "x": "Lee DNI, NIE y pasaportes con la cámara, sin hacer fotos. La imagen no sale del aparato."}, {"img": "capturas/hotel/5-escaneado.jpg", "t": "Documento leído", "x": "Los datos del viajero se rellenan solos; solo hay que revisarlos."}, {"img": "capturas/hotel/6-datos.jpg", "t": "Parte de viajeros", "x": "Con los datos completos se envía el parte a la policía (SES.HOSPEDAJES) con un botón."}]}};
+var GRANDES = {"barberia": [["3-agenda", "La agenda del día", "Las citas de cada barbero en columnas, con lo previsto en caja del día."], ["4-cita", "Ficha de la cita", "Llamar o escribir por WhatsApp, cambiar la cita, marcar «no vino» o cobrar."], ["5-caja", "Caja y cierre del día", "Cobros, propinas y forma de pago, con el cierre de caja y el cuadre del efectivo."], ["6-ajustes", "Todo se cambia en Ajustes", "Servicios, precios, barberos, horarios y festivos, sin tocar nada técnico."]], "peluqueria": [["3-agenda", "La agenda del salón", "Las citas de cada profesional en columnas, de un vistazo."], ["4-cita", "Ficha de la cita", "Contactar, cambiar, marcar como atendida o cobrar en un toque."], ["5-caja", "Caja y cierre del día", "Cobros de servicios y productos, propinas y cierre con cuadre."], ["6-informes", "Informes", "Lo cobrado por día, semana, mes o año, por profesional y lo más vendido."]], "unas": [["3-agenda", "Agenda del centro", "Las citas de cada profesional del día."], ["4-cita", "Ficha de la cita", "Contactar con la clienta, cambiar la cita o cobrarla."], ["5-caja", "Caja del día", "Cobros, propinas y cierre de caja."], ["6-informes", "Informes", "Lo cobrado por periodo y por profesional, y los servicios que más se venden."]], "fontaneria": [["1-inicio", "Inicio del día", "Avisos nuevos, trabajos de hoy, presupuestos esperando y lo pendiente de cobro."], ["2-trabajos", "Trabajos", "Todos los trabajos por estado, con la dirección y la urgencia."], ["3-trabajo", "Ficha del trabajo", "Materiales, horas, fotos y parte firmado por el cliente en el móvil."], ["4-presupuestos", "Presupuestos", "En PDF; el cliente los acepta y firma desde su móvil."], ["5-facturas", "Facturas", "Numeración correlativa, cobros e informe trimestral de IVA e IRPF."]], "electricidad": [["1-inicio", "Inicio del día", "Avisos, trabajos de hoy, presupuestos y cobros pendientes."], ["2-trabajos", "Trabajos", "Instalaciones, averías y revisiones por estado."], ["3-trabajo", "Ficha del trabajo", "Materiales, datos técnicos y parte con firma del cliente."], ["4-presupuestos", "Presupuestos", "Con la lista de precios de electricidad; el cliente acepta desde el móvil."], ["5-clientes", "Clientes", "Cada cliente con su historial de trabajos, presupuestos y facturas."]], "taller": [["1-taller", "El taller de un vistazo", "Busca por matrícula, recibe un coche en un toque y mira cada coche por estado: recibido, esperando el OK, reparando, esperando piezas y listo."], ["2-agenda", "Agenda de los mecánicos", "Cada mecánico en su columna con sus trabajos por horas, los huecos libres en verde y lo que le queda libre hoy."], ["3-recibir", "Recibir un coche", "Matrícula, kilómetros, combustible, daños y lo que pide el cliente con un toque; firma en pantalla y resguardo de depósito."], ["4-asignar", "Asignar automáticamente", "Mete el coche en el primer hueco libre y te dice cuándo estará listo, para avisar al cliente por WhatsApp antes de que pregunte."], ["5-orden", "Orden de reparación", "Estado, diagnóstico, horas, recambios y mano de obra; de aquí salen el presupuesto y la factura."], ["6-presupuestos", "Presupuestos que se firman en el móvil", "Por WhatsApp o email; el cliente lo acepta con su firma y la orden pasa sola a «Reparando»."], ["7-facturas", "Facturas", "Mano de obra y recambios por separado, garantía de 3 meses o 2.000 km y lo pendiente de cobro."]], "hotel": [["1-reservas", "Reservas", "Las de los emails entran solas; quién llega, quién sale y qué falta asignar."], ["2-habitaciones", "Habitaciones", "Ocupación del día con tipo, cama y vistas de cada habitación."], ["3-ficha", "Ficha de la reserva", "Estados, habitación, cobros, factura y parte de viajeros."], ["4-checkin", "Check-in con escáner", "Lee DNI, NIE y pasaportes con la cámara, sin hacer fotos. La imagen no sale del aparato."], ["5-escaneado", "Documento leído", "Los datos del viajero se rellenan solos; solo hay que revisarlos."], ["6-datos", "Parte de viajeros", "Con los datos completos se envía el parte a la policía (SES.HOSPEDAJES) con un botón."]]};
+(function () {
+  var g = document.getElementById('gal'), track = document.getElementById('gal-track'), nEl = document.getElementById('gal-n');
+  var prev = document.getElementById('gal-prev'), next = document.getElementById('gal-next'), dots = document.getElementById('gal-dots');
+  var actual = null, idx = 0, volver = null, disp = 'movil';
+  var DONDE = {movil: 'en el móvil', tablet: 'en la tablet', pc: 'en el ordenador'}, TAM = {movil: [390, 844], tablet: [1180, 820], pc: [1440, 900]};
+  function lista() {
+    if (disp === 'movil') return GAL[actual].fotos;
+    return (GRANDES[actual] || []).map(function (x) { return {img: 'capturas/' + actual + '/' + disp + '/' + x[0] + '.jpg', t: x[1], x: x[2]}; });
+  }
+  function pintar() {
+    var d = GAL[actual], fs = lista(), wh = TAM[disp];
+    g.setAttribute('data-disp', disp);
+    document.getElementById('gal-s').textContent = d.sector + ' · ' + DONDE[disp] + ' · ' + fs.length + ' pantallas';
+    track.innerHTML = fs.map(function (f, k) {
+      var img = '<img src="' + f.img + '" alt="' + (f.t + ' ' + DONDE[disp] + ': ' + f.x).replace(/"/g, '&quot;') + '" width="' + wh[0] + '" height="' + wh[1] + '"' + (k > 1 ? ' loading="lazy"' : '') + '>';
+      return '<figure>' + (disp === 'movil' ? '<div class="phone">' : '<div class="screen ' + disp + '">') + img + '</div>' +
+        '<figcaption><b>' + f.t + '</b><span>' + f.x + '</span></figcaption></figure>';
+    }).join('');
+    dots.innerHTML = fs.map(function () { return '<i></i>'; }).join('');
+    g.querySelectorAll('[data-ver-en]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ver-en') === disp)); });
+    track.scrollLeft = 0; marcar(0);
+  }
+  function figs() { return track.querySelectorAll('figure'); }
+  function marcar(i) {
+    idx = i; var f = figs();
+    f.forEach(function (x, k) { x.classList.toggle('on', k === i); });
+    dots.querySelectorAll('i').forEach(function (x, k) { x.classList.toggle('on', k === i); });
+    nEl.textContent = (i + 1) + ' / ' + f.length; prev.disabled = i === 0; next.disabled = i === f.length - 1;
+  }
+  function ir(i) {
+    var f = figs(); if (!f[i]) return;
+    var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    track.scrollTo({left: f[i].offsetLeft - (track.clientWidth - f[i].offsetWidth) / 2, behavior: r});
+    marcar(i);
+  }
+  function abrir(app, desde) {
+    var d = GAL[app]; if (!d) return;
+    actual = app; volver = desde || null;
+    g.setAttribute('data-app', app);
+    document.getElementById('gal-t').textContent = ({barberia:'💈 ', peluqueria:'💇‍♀️ ', unas:'💅 ', fontaneria:'🔧 ', electricidad:'⚡ ', taller:'🚗 ', hotel:'🛎️ '}[app] || '') + d.nombre + ' por dentro';
+    disp = 'movil'; pintar();
+    g.hidden = false; document.documentElement.classList.add('gal-open');
+    document.getElementById('gal-x').focus();
+  }
+  function cerrar() {
+    if (g.hidden) return;
+    g.hidden = true; document.documentElement.classList.remove('gal-open');
+    if (volver) try { volver.focus(); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var v = e.target.closest('[data-ver-en]');
+    if (v && actual) { disp = v.getAttribute('data-ver-en'); pintar(); return; }
+    var b = e.target.closest('[data-abrir]');
+    if (b) { abrir(b.getAttribute('data-abrir'), b); return; }
+    var c = e.target.closest('.card[data-galeria]');
+    if (c && !e.target.closest('a')) abrir(c.getAttribute('data-galeria'), c.querySelector('.ver'));
+  });
+  document.getElementById('gal-x').addEventListener('click', cerrar);
+  prev.addEventListener('click', function () { ir(idx - 1); });
+  next.addEventListener('click', function () { ir(idx + 1); });
+  document.getElementById('gal-cta').addEventListener('click', function () {
+    var sel = document.getElementById('f-app'), nom = GAL[actual] && GAL[actual].nombre;
+    if (sel && nom) for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === nom || (nom === 'Hotel' && sel.options[i].text === 'Hotel')) sel.selectedIndex = i;
+    cerrar();
+  });
+  var t = null;
+  track.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      var c = track.scrollLeft + track.clientWidth / 2, best = 0, dist = 1e9;
+      figs().forEach(function (f, k) { var m = Math.abs(f.offsetLeft + f.offsetWidth / 2 - c); if (m < dist) { dist = m; best = k; } });
+      marcar(best);
+    }, 80);
+  }, {passive: true});
+  track.addEventListener('click', function (e) { var f = e.target.closest('figure'); if (f) { var k = [].indexOf.call(figs(), f); if (k !== idx) ir(k); } });
+  document.addEventListener('keydown', function (e) {
+    if (g.hidden) return;
+    if (e.key === 'Escape') cerrar();
+    else if (e.key === 'ArrowRight') { e.preventDefault(); ir(Math.min(idx + 1, figs().length - 1)); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(Math.max(idx - 1, 0)); }
+  });
+  // enlace directo: #ver-barberia, #ver-hotel…
+  function porHash() { var m = /^#ver-(\w+)$/.exec(location.hash); if (m && GAL[m[1]]) abrir(m[1]); }
+  window.addEventListener('hashchange', porHash); porHash();
+})();
+</script>
