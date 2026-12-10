@@ -5,7 +5,13 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Kattappi · apps para tu negocio</title>
 <meta name="description" content="Apps de citas, presupuestos y reservas para barberías, peluquerías, centros de uñas, fontaneros, electricistas, talleres mecánicos y hoteles. Prueba 14 días gratis.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='4' y='4' width='92' height='92' rx='24' fill='%23FFD23F'/%3E%3Cpath d='M36 20 V80 M64 20 V80 M20 42 H80' fill='none' stroke='%23161616' stroke-width='15' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="icono.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icono-32.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="web.webmanifest">
+<meta name="theme-color" content="#161616">
+<meta name="apple-mobile-web-app-title" content="Kattappi">
+<meta name="application-name" content="Kattappi">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&display=swap">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,6 +145,9 @@ section.block + section.block{border-top:1px solid var(--line)}
 .steps li::before{content:counter(paso); font:500 .78rem/1 var(--f-mono); color:var(--accent); border:1px solid var(--accent); border-radius:6px; width:1.8rem; height:1.8rem; display:grid; place-items:center; margin-bottom:.3rem}
 .steps b{font-family:var(--f-display); font-size:1.12rem}
 .steps p{font-size:.92rem; color:var(--muted)}
+.steps .ojo{font-family:inherit; font-size:inherit; color:var(--ink)}
+.aviso-instalar{margin:1.4rem 0 0; display:flex; gap:.8rem; align-items:center; padding:1rem 1.2rem; border-radius:var(--r); background:#FFD23F; color:#161616; font-size:1.02rem; line-height:1.45}
+.aviso-instalar>span:first-child{font-size:1.5rem; white-space:nowrap}
 .code{font-family:var(--f-mono); font-size:.86rem; background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:.15em .45em; white-space:nowrap}
 
 /* Precios */
@@ -598,11 +607,12 @@ footer nav a:hover{text-decoration:underline}
         <h2>De la prueba a usarla con clientes, en una tarde</h2>
       </div>
       <ol class="steps">
-        <li><b>Pide la prueba</b><p>Rellena el formulario del final. Barbería, peluquería y uñas te llegan por email en unos minutos; con las demás te escribimos.</p></li>
-        <li><b>Recibes tu app</b><p>Te llegan por email el enlace y tu código, del tipo <span class="code">QX7M-4HTA-92KP</span>.</p></li>
-        <li><b>La instalas en tu cuenta de Google</b><p>Unos minutos guiados paso a paso, con un vídeo que te lo enseña.</p></li>
+        <li><b>Pide la prueba</b><p>Rellena el formulario del final. En unos minutos te llegan por email el enlace de tu app y tu código, del tipo <span class="code">QX7M-4HTA-92KP</span>.</p></li>
+        <li><b>La instalas en un ordenador</b><p>Una sola vez y <b class="ojo">desde un ordenador</b>, no desde el móvil. Con tu cuenta de Google del negocio, en unos minutos guiados y con un vídeo que te lo enseña.</p></li>
+        <li><b>La abres desde cualquier aparato</b><p>Ya instalada, la usas en el <b class="ojo">móvil, la tablet o el ordenador</b>, con su enlace. Puedes ponerla en la pantalla de inicio como una app más.</p></li>
         <li><b>Decides</b><p>A los 14 días decides si te la quedas, con un pago al año. Si no te convence, no pagas nada.</p></li>
       </ol>
+      <p class="aviso-instalar"><span aria-hidden="true">💻 → 📱</span> <span><b>Se instala una vez en un ordenador y después se abre desde cualquier aparato:</b> móvil, tablet u ordenador.</span></p>
     </div>
   </section>
 
@@ -659,7 +669,7 @@ footer nav a:hover{text-decoration:underline}
       <div class="head"><p class="eyebrow">Preguntas</p><h2>Lo que suelen preguntar</h2></div>
       <div class="faq">
         <details open><summary>¿Necesito saber de informática?</summary><p>No. Si usas WhatsApp, puedes usar la app. La instalación son unos pocos pasos guiados, y tienes un vídeo que te enseña cada uno.</p></details>
-        <details><summary>¿Funciona en el móvil?</summary><p>Sí. Se abre en el navegador del móvil, la tableta o el ordenador, y la puedes añadir a la pantalla de inicio como una app más.</p></details>
+        <details><summary>¿Funciona en el móvil?</summary><p>Sí. La instalación se hace una sola vez desde un ordenador; después se abre en el navegador del móvil, la tablet o el ordenador, y la puedes añadir a la pantalla de inicio como una app más.</p></details>
         <details><summary>¿Dónde se guardan mis datos?</summary><p>En una hoja de cálculo de tu propia cuenta de Google. Nosotros no entramos en ella. Para comprobar tu licencia solo guardamos tu código, el identificador de tu hoja y la fecha del último uso. El escáner del hotel tampoco nos manda nada: lee el documento en el propio móvil o tablet, sin guardar ninguna foto, y los datos van a la hoja del hotel.</p></details>
         <details><summary>¿Qué pasa si dejo de pagar?</summary><p>Si no renuevas el pago anual, la app se pausa hasta que lo hagas. Tus datos no se borran: al renovar, sigue todo como lo dejaste.</p></details>
         <details><summary>¿Puedo pasar de la Básica a la Completa?</summary><p>Sí. La Completa es otra app: te damos una licencia nueva y te explicamos cómo hacer el cambio antes de empezar.</p></details>
@@ -675,7 +685,7 @@ footer nav a:hover{text-decoration:underline}
         <div class="head">
           <p class="eyebrow">Prueba gratis</p>
           <h2>Pide tus 14 días de prueba</h2>
-          <p>Dinos qué negocio tienes. Barbería, peluquería y uñas se envían solas por email; con las demás te escribimos. Sin compromiso y sin tarjeta.</p>
+          <p>Dinos qué negocio tienes. Te la enviamos por email en unos minutos. Sin compromiso y sin tarjeta. Recuerda: se instala desde un ordenador.</p>
         </div>
       </div>
       <form id="form-prueba" novalidate><div hidden><input id="f-web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
@@ -833,7 +843,7 @@ var ENVIO_URL = 'https://script.google.com/macros/s/AKfycbzjPqDKi1zA7J90pe8m88P5
       ocupado = true; b.disabled = true; b.textContent = 'Enviando…';
       fetch(ENVIO_URL, {method: 'POST', body: JSON.stringify(d)}).then(function (r) { return r.json(); }).then(function (r) {
         if (!r.ok) return mal(r.motivo || 'No se ha podido enviar.');
-        bien(gracias + (r.estado === 'enviada' ? 'Te hemos enviado la app a ' + d.email + '. Si no la ves, mira en correo no deseado.' : 'Lo hemos recibido y te escribiremos.'));
+        bien(gracias + (r.estado === 'enviada' ? 'Te hemos enviado la app a ' + d.email + '. Si no la ves, mira en correo no deseado. Instálala desde un ordenador.' : 'Lo hemos recibido y te escribiremos.'));
         if (window.kActividad) kActividad('envia', tipo + (d.app ? ' ' + d.app : ''));
         f.reset();
       }).catch(function () { mal('No sabemos si se ha enviado. Escríbenos a hola@kattappi.com.'); })
