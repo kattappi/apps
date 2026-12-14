@@ -18,10 +18,11 @@
   var ag = q.has('app');
   var id = (q.get('id') || '').replace(/[^\w-]/g, '');
   var n = (q.get('n') || '').slice(0, 30);
+  var neg = (q.get('neg') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);   // app central de Kattappi
   var of = q.get('o') === 'electricidad' ? 'electricidad' : 'fontaneria';
   var tipo = of + '-' + (ag ? 'app' : 'aviso');
   var titulo = n || (of === 'electricidad' ? 'Electricista' : 'Fontanero');
-  window.APP = {ag: ag, id: id, tipo: tipo, titulo: titulo};
+  window.APP = {ag: ag, id: id, neg: neg, tipo: tipo, titulo: titulo};
   document.title = titulo;
   var h = document.head;
   function tag(t, a) { var e = document.createElement(t); for (var k in a) e.setAttribute(k, a[k]); h.appendChild(e); }
@@ -71,7 +72,7 @@
   var f = document.createElement('iframe');
   f.id = 'app'; f.title = A.titulo;
   f.allow = 'clipboard-write';
-  f.src = 'https://script.google.com/macros/s/' + A.id + '/exec' + (A.ag ? '?app' : '?pedir');
+  f.src = 'https://script.google.com/macros/s/' + A.id + '/exec' + (A.neg ? '?neg=' + encodeURIComponent(A.neg) + (A.ag ? '&app' : '&pedir') : (A.ag ? '?app' : '?pedir'));
   window.addEventListener('message', function (e) { if (e.data && e.data.tipo === 'colorApp' && /^#[0-9a-f]{6}$/i.test(e.data.color)) { document.body.style.background = e.data.color; var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = e.data.color; } });
   document.body.insertBefore(f, document.body.firstChild);
 
@@ -80,7 +81,7 @@
   /* ---------- aviso para instalar ---------- */
   var instalada = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   if (instalada) return;
-  var clave = 'ocultoHasta_' + A.tipo + '_' + A.id;
+  var clave = 'ocultoHasta_' + A.tipo + '_' + A.id + (A.neg ? '_' + A.neg : '');
   try { if (+localStorage.getItem(clave) > Date.now()) return; } catch (e) {}
 
   var ua = navigator.userAgent;
