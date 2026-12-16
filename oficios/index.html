@@ -29,9 +29,36 @@
   document.title = titulo;
   var h = document.head;
   function tag(t, a) { var e = document.createElement(t); for (var k in a) e.setAttribute(k, a[k]); h.appendChild(e); }
-  tag('link', {rel: 'manifest', href: tipo + '.webmanifest'});
-  tag('link', {rel: 'apple-touch-icon', href: tipo + '-180.png'});
-  tag('link', {rel: 'icon', href: tipo + '-192.png'});
+  /* Icono: el logo del negocio si lo ha puesto en «Diseño de mi página» (lo manda la app de dentro); si no, el de siempre. */
+  var guardado = 'icono_' + id + '_' + neg + '_' + tipo, PNG = /^data:image\/png;base64,[A-Za-z0-9+\/]+=*$/;
+  function vale(i) { return i && ['n', 's', 'g'].every(function (k) { return typeof i[k] === 'string' && i[k].length < 600000 && PNG.test(i[k]); }) && /^#[0-9a-f]{6}$/i.test(i.f); }
+  function pon(i, sinManifiesto) {
+    [].forEach.call(h.querySelectorAll('link[rel=manifest],link[rel=apple-touch-icon],link[rel=icon]'), function (e) { e.remove(); });
+    APP.icono = i ? i.n : tipo + '-192.png';
+    tag('link', {rel: 'apple-touch-icon', href: i ? i.n : tipo + '-180.png'});
+    tag('link', {rel: 'icon', href: APP.icono});
+    if (!sinManifiesto) tag('link', {rel: 'manifest', href: !i ? tipo + '.webmanifest' : 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify({
+      name: titulo, short_name: titulo, lang: 'es', display: 'standalone', start_url: location.href.split('#')[0], scope: new URL('.', location.href).href, background_color: i.f, theme_color: i.f,
+      icons: [{src: i.n, sizes: '192x192', type: 'image/png'}, {src: i.g, sizes: '384x384', type: 'image/png'}, {src: i.s, sizes: '192x192', type: 'image/png', purpose: 'maskable'}]}))});
+    var b = document.getElementById('ico'); if (b) b.src = APP.icono;
+  }
+  var tengo = null; try { tengo = JSON.parse(localStorage.getItem(guardado)); } catch (e) {}
+  if (!vale(tengo)) tengo = null;
+  if (!neg || doc) pon(null);
+  else {
+    pon(tengo, !tengo);   // la primera vez se espera al logo antes de ofrecer la instalación
+    var espera = tengo ? 0 : setTimeout(function () { pon(null); }, 12000);
+    window.addEventListener('message', function (e) {
+      var d = e.data, f = document.getElementById('app'), w = e.source; if (!d || d.tipo !== 'memoria' || !('icono' in d) || !/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin)) return;
+      for (var k = 0; w && f && w !== f.contentWindow; k++) { if (k > 7 || w === w.parent) return; w = w.parent; }
+      if (!w || !f) return;
+      var i = vale(d.icono) ? {n: d.icono.n, s: d.icono.s, g: d.icono.g, f: d.icono.f} : null, t = JSON.stringify(i);
+      var primera = !!espera; clearTimeout(espera); espera = 0;
+      if (!primera && t === JSON.stringify(tengo)) return;
+      tengo = i; pon(i);
+      try { if (i) localStorage.setItem(guardado, t); else localStorage.removeItem(guardado); } catch (x) {}
+    });
+  }
   tag('meta', {name: 'apple-mobile-web-app-title', content: titulo});
 })();
 </script>
@@ -108,7 +135,7 @@
   var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var compartir = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
     '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>';
-  $('ico').src = A.tipo + '-192.png';
+  $('ico').src = A.icono;
   function mostrar(html) { $('txt').innerHTML = html; $('bar').style.display = 'flex'; }
   $('cerrar').onclick = function () {
     $('bar').style.display = 'none'; $('flecha').style.display = 'none';
