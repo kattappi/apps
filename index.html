@@ -22,7 +22,10 @@
   var neg = (q.get('neg') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
   var tipo = ag ? 'agenda' : 'cita';
   var titulo = ag ? 'Agenda' + (n ? ' ' + n : '') : (n || 'Pide cita');
-  window.APP = {ag: ag, id: id, neg: neg, tipo: tipo, titulo: titulo};
+  /* Enlaces que reciben los clientes (ver o cancelar su cita): se abren aquí dentro para que Google no ponga su cartel. */
+  var doc = '';
+  ['cita'].forEach(function (c) { var v = (q.get(c) || '').replace(/[^a-f0-9]/gi, '').slice(0, 80); if (v && !doc) doc = '&' + c + '=' + v; });
+  window.APP = {ag: ag, id: id, neg: neg, tipo: tipo, titulo: titulo, doc: doc};
   document.title = titulo;
   var h = document.head;
   function tag(t, a) { var e = document.createElement(t); for (var k in a) e.setAttribute(k, a[k]); h.appendChild(e); }
@@ -72,12 +75,14 @@
   var f = document.createElement('iframe');
   f.id = 'app'; f.title = A.titulo;
   f.allow = 'clipboard-write';
-  f.src = 'https://script.google.com/macros/s/' + A.id + '/exec' + (A.neg ? '?neg=' + encodeURIComponent(A.neg) + (A.ag ? '&agenda' : '&reserva') : (A.ag ? '?agenda' : '?reserva'));
+  if (!A.ag) f.credentialless = true;   // clientes: sin sus cuentas de Google, que si tienen varias Google da error (en la agenda no: perdería la sesión)
+  f.src = 'https://script.google.com/macros/s/' + A.id + '/exec' + (A.neg ? '?neg=' + encodeURIComponent(A.neg) + (A.doc || (A.ag ? '&agenda' : '&reserva')) : (A.ag ? '?agenda' : '?reserva'));
   document.body.insertBefore(f, document.body.firstChild);
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 
   /* ---------- aviso para instalar ---------- */
+  if (A.doc) return;   // quien mira su cita o su factura no necesita instalar nada
   var instalada = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   if (instalada) return;
   var clave = 'ocultoHasta_' + A.tipo + '_' + A.id + (A.neg ? '_' + A.neg : '');
