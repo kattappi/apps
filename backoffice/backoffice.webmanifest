@@ -1,0 +1,15 @@
+{
+ "name": "Backoffice Kattappi",
+ "short_name": "Backoffice",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#161616",
+ "theme_color": "#161616",
+ "lang": "es",
+ "icons": [
+  {"src": "backoffice-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "backoffice-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "backoffice-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
