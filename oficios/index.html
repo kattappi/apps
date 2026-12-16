@@ -75,7 +75,22 @@
   var f = document.createElement('iframe');
   f.id = 'app'; f.title = A.titulo;
   f.allow = 'clipboard-write';
-  if (!A.ag) f.credentialless = true;   // clientes: sin sus cuentas de Google, que si tienen varias Google da error (en la agenda no: perdería la sesión)
+  if (!A.ag || A.neg) f.credentialless = true;   // sin las cuentas de Google de la persona: si tiene varias, Google da error
+  if (A.ag && A.neg) {
+  /* Sesión: la app va sin las cuentas de Google de la persona (con varias, Google da error) y sin ellas no recuerda nada,
+     así que lo guarda esta página, por negocio. Solo se atiende a la app que está dentro de nuestro marco. */
+  var CAJON = 'mem_' + A.id + '_' + A.neg, GOOGLE = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
+  function cajon() { try { return JSON.parse(localStorage.getItem(CAJON)) || {}; } catch (e) { return {}; } }
+  function dentro(w) { for (var i = 0; w && i < 8; i++) { if (w === f.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } return false; }
+  window.addEventListener('message', function (e) {
+    var d = e.data; if (!d || d.tipo !== 'memoria' || !GOOGLE.test(e.origin) || !dentro(e.source)) return;
+    var m = cajon();
+    if (d.pide) return e.source.postMessage({tipo: 'memoria', datos: m}, e.origin);
+    if (typeof d.k !== 'string' || d.k.length > 100 || (d.v !== null && (typeof d.v !== 'string' || d.v.length > 4000))) return;
+    if (d.v === null) delete m[d.k]; else m[d.k] = d.v;
+    try { localStorage.setItem(CAJON, JSON.stringify(m)); } catch (err) {}
+  });
+  }
   f.src = 'https://script.google.com/macros/s/' + A.id + '/exec' + (A.neg ? '?neg=' + encodeURIComponent(A.neg) + (A.doc || (A.ag ? '&app' : '&pedir')) : (A.ag ? '?app' : '?pedir'));
   window.addEventListener('message', function (e) { if (e.data && e.data.tipo === 'colorApp' && /^#[0-9a-f]{6}$/i.test(e.data.color)) { document.body.style.background = e.data.color; var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = e.data.color; } });
   document.body.insertBefore(f, document.body.firstChild);
