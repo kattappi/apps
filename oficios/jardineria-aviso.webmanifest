@@ -1,0 +1,26 @@
+{
+ "name": "Pedir servicio · Jardinería",
+ "short_name": "Pedir servicio",
+ "display": "standalone",
+ "background_color": "#15803d",
+ "theme_color": "#15803d",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "jardineria-aviso-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "jardineria-aviso-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "jardineria-aviso-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

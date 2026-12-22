@@ -1,0 +1,26 @@
+{
+ "name": "Gestión Cerrajería",
+ "short_name": "Cerrajería",
+ "display": "standalone",
+ "background_color": "#a16207",
+ "theme_color": "#a16207",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "cerrajeria-app-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "cerrajeria-app-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "cerrajeria-app-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

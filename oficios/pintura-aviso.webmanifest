@@ -1,0 +1,26 @@
+{
+ "name": "Pedir servicio · Pintura",
+ "short_name": "Pedir servicio",
+ "display": "standalone",
+ "background_color": "#be185d",
+ "theme_color": "#be185d",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "pintura-aviso-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "pintura-aviso-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "pintura-aviso-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

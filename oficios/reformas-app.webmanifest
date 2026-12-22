@@ -1,0 +1,26 @@
+{
+ "name": "Gestión Reformas",
+ "short_name": "Reformas",
+ "display": "standalone",
+ "background_color": "#9a3412",
+ "theme_color": "#9a3412",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "reformas-app-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "reformas-app-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "reformas-app-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

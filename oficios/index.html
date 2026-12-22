@@ -10,7 +10,7 @@
 <title>App</title>
 <script>
 /* App para móvil de las apps de oficios (fontanería / electricidad).
-   Uso:  .../?id=ID_DE_IMPLEMENTACION&o=fontaneria|electricidad[&app][&n=Nombre de la empresa]
+   Uso:  .../?id=ID_DE_IMPLEMENTACION&o=fontaneria|electricidad|reformas|pintura|…[&app][&n=Nombre de la empresa]
    Muestra la app de Google Apps Script a pantalla completa y ofrece instalarla
    como icono en el móvil (Android: botón «Instalar»; iPhone: guía de 2 toques). */
 (function () {
@@ -19,9 +19,10 @@
   var id = (q.get('id') || '').replace(/[^\w-]/g, '');
   var n = (q.get('n') || '').slice(0, 30);
   var neg = (q.get('neg') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);   // app central de Kattappi
-  var of = q.get('o') === 'electricidad' ? 'electricidad' : 'fontaneria';
+  var OF = {"fontaneria": "Fontanero", "electricidad": "Electricista", "reformas": "Reformas", "pintura": "Pintor", "climatizacion": "Climatización", "cerrajeria": "Cerrajero", "carpinteria": "Carpintero", "cristaleria": "Cristalería", "limpieza": "Limpieza", "jardineria": "Jardinería", "piscinas": "Piscinas"};
+  var of = OF.hasOwnProperty(q.get('o')) ? q.get('o') : 'fontaneria';
   var tipo = of + '-' + (ag ? 'app' : 'aviso');
-  var titulo = n || (of === 'electricidad' ? 'Electricista' : 'Fontanero');
+  var titulo = n || OF[of];
   /* Enlaces que reciben los clientes (presupuesto, factura): se abren aquí dentro para que Google no ponga su cartel. */
   var doc = '';
   ['p', 'f'].forEach(function (c) { var v = (q.get(c) || '').replace(/[^a-f0-9]/gi, '').slice(0, 80); if (v && !doc) doc = '&' + c + '=' + v; });

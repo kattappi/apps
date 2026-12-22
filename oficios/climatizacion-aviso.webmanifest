@@ -1,0 +1,26 @@
+{
+ "name": "Pedir servicio · Climatización",
+ "short_name": "Pedir servicio",
+ "display": "standalone",
+ "background_color": "#0369a1",
+ "theme_color": "#0369a1",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "climatizacion-aviso-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "climatizacion-aviso-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "climatizacion-aviso-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
