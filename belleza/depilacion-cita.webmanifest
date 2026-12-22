@@ -1,0 +1,26 @@
+{
+ "name": "Pide cita · Depilación láser",
+ "short_name": "Pide cita",
+ "display": "standalone",
+ "background_color": "#7c2d12",
+ "theme_color": "#7c2d12",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "depilacion-cita-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "depilacion-cita-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "depilacion-cita-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "name": "Pide cita · Estética",
+ "short_name": "Pide cita",
+ "display": "standalone",
+ "background_color": "#a21caf",
+ "theme_color": "#a21caf",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "estetica-cita-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "estetica-cita-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "estetica-cita-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "name": "Pide cita · Masajes y spa",
+ "short_name": "Pide cita",
+ "display": "standalone",
+ "background_color": "#0f766e",
+ "theme_color": "#0f766e",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "masajes-cita-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "masajes-cita-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "masajes-cita-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

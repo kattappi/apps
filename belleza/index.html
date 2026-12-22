@@ -19,7 +19,7 @@
   var id = (q.get('id') || '').replace(/[^\w-]/g, '');
   var n = (q.get('n') || '').slice(0, 30);
   var neg = (q.get('neg') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);   // app central de Kattappi
-  var tp = q.get('t') === 'unas' ? 'unas' : 'peluqueria';
+  var tp = ['peluqueria', 'unas', 'estetica', 'depilacion', 'masajes', 'micro'].indexOf(q.get('t')) >= 0 ? q.get('t') : 'peluqueria';
   var tipo = tp + '-' + (ag ? 'agenda' : 'cita');
   var titulo = ag ? 'Agenda' + (n ? ' ' + n : '') : (n || 'Pide cita');
   /* Enlaces que reciben los clientes (ver o cancelar su cita): se abren aquí dentro para que Google no ponga su cartel. */

@@ -1,0 +1,26 @@
+{
+ "name": "Pide cita · Micropigmentación",
+ "short_name": "Pide cita",
+ "display": "standalone",
+ "background_color": "#9f1239",
+ "theme_color": "#9f1239",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "micro-cita-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "micro-cita-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "micro-cita-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
