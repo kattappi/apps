@@ -1,0 +1,26 @@
+{
+ "name": "Pide cita · Terapia ocupacional",
+ "short_name": "Pide cita",
+ "display": "standalone",
+ "background_color": "#ea580c",
+ "theme_color": "#ea580c",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "terapia-cita-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "terapia-cita-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "terapia-cita-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

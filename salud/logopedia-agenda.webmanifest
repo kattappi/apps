@@ -1,0 +1,26 @@
+{
+ "name": "Agenda · Logopedia",
+ "short_name": "Agenda",
+ "display": "standalone",
+ "background_color": "#db2777",
+ "theme_color": "#db2777",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "logopedia-agenda-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "logopedia-agenda-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "logopedia-agenda-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

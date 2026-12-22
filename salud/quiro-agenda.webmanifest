@@ -1,0 +1,26 @@
+{
+ "name": "Agenda · Quiropráctica",
+ "short_name": "Agenda",
+ "display": "standalone",
+ "background_color": "#4338ca",
+ "theme_color": "#4338ca",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "quiro-agenda-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "quiro-agenda-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "quiro-agenda-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

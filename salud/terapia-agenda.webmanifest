@@ -1,0 +1,26 @@
+{
+ "name": "Agenda · Terapia ocupacional",
+ "short_name": "Agenda",
+ "display": "standalone",
+ "background_color": "#ea580c",
+ "theme_color": "#ea580c",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "terapia-agenda-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "terapia-agenda-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "terapia-agenda-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

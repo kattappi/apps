@@ -1,0 +1,26 @@
+{
+ "name": "Pide cita · Logopedia",
+ "short_name": "Pide cita",
+ "display": "standalone",
+ "background_color": "#db2777",
+ "theme_color": "#db2777",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "logopedia-cita-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "logopedia-cita-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "logopedia-cita-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
