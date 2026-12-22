@@ -1,0 +1,26 @@
+{
+ "name": "Pide cita · Psicología",
+ "short_name": "Pide cita",
+ "display": "standalone",
+ "background_color": "#7c3aed",
+ "theme_color": "#7c3aed",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "psicologia-cita-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "psicologia-cita-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "psicologia-cita-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
