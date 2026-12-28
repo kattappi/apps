@@ -155,7 +155,7 @@ section.block + section.block{border-top:1px solid var(--line)}
 .plan{border:1px solid var(--line); border-radius:14px; padding:1.8rem; background:var(--sheet); display:grid; gap:1rem; align-content:start}
 .plan.alt{border:1.5px solid var(--accent)}
 .plan .kind{font-family:var(--f-mono); font-size:var(--s-1); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
-.plan h3{font-size:1.6rem}
+.plan h3{font-size:1.6rem} .plan .btn{justify-self:start}
 .price{display:flex; align-items:baseline; gap:.4rem; font-family:var(--f-display); font-variant-numeric:tabular-nums}
 .price .amt{font-size:2.6rem; font-weight:800; letter-spacing:-.02em}
 .price .per{color:var(--muted); font-family:var(--f-body); font-weight:500}
@@ -476,7 +476,7 @@ footer nav a:hover{text-decoration:underline}
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="Kattappi, inicio"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="lm-bg" x="4" y="4" width="92" height="92" rx="26"></rect><path class="lm-tt" d="M38 22 V76 M62 22 V76 M24 42 H76" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path class="lm-ch" d="M80 60 Q80 72 92 72 Q80 72 80 84 Q80 72 68 72 Q80 72 80 60 Z"></path></svg><span>ka<span class="tt">tt</span>appi</span></a>
     <nav class="links" aria-label="Secciones">
-      <a href="#apps">Apps</a><a href="#a-la-carta">App a la carta</a><a href="#como">Cómo funciona</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
+      <a href="#apps">Apps</a><a href="#opcionales">Opcionales</a><a href="#a-la-carta">App a la carta</a><a href="#como">Cómo funciona</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
     </nav>
     <a class="btn" href="#contacto">Pruébala gratis</a>
   </div>
@@ -527,25 +527,25 @@ footer nav a:hover{text-decoration:underline}
           <div class="phone mini"><img src="capturas/unas/3-agenda.jpg" alt="Agenda de un centro de uñas con las citas del día" width="390" height="844" loading="lazy"></div></div>
         <div class="cards">
           <article class="card" data-galeria="barberia"><h4>Barbería</h4><p class="for">Para barberías de 1 a 3 sillones</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>El cliente elige barbero o «el que esté libre»</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Aviso de cada cita nueva</li><li>Caja con cobros, propinas y cierre del día</li><li><span>Facturas a clientes en PDF <span class="tier">Opcional</span></span></li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>El cliente elige barbero o «el que esté libre»</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Aviso de cada cita nueva</li><li>Caja con cobros, propinas y cierre del día</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="barberia">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="peluqueria"><h4>Peluquería</h4><p class="for">Para salones de peluquería</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>Servicios con su duración y precio</li><li>Agenda del equipo con acceso propio</li><li>Aviso «¿Te toca ya?» cuando el cliente debería volver</li><li>Bonos (5 lavados, tratamientos…) que se descuentan solos en cada cita</li><li>Bloqueo de vacaciones y huecos</li><li>Caja con cobros, propinas y cierre del día</li><li><span>Facturas a clientes en PDF <span class="tier">Opcional</span></span></li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>Servicios con su duración y precio</li><li>Agenda del equipo con acceso propio</li><li>Aviso «¿Te toca ya?» cuando el cliente debería volver</li><li>Bonos (5 lavados, tratamientos…) que se descuentan solos en cada cita</li><li>Bloqueo de vacaciones y huecos</li><li>Caja con cobros, propinas y cierre del día</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="peluqueria">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="unas"><h4>Uñas y pestañas</h4><p class="for">Para centros de manicura y pestañas</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>22 servicios ya preparados</li><li>Aviso automático cuando toca el relleno</li><li>Bonos de manicuras y rellenos que se descuentan solos</li><li>Citas desde Instagram o WhatsApp con un enlace</li><li>Recordatorios por email</li><li>Caja con cobros, propinas y cierre del día</li><li><span>Facturas a clientes en PDF <span class="tier">Opcional</span></span></li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>22 servicios ya preparados</li><li>Aviso automático cuando toca el relleno</li><li>Bonos de manicuras y rellenos que se descuentan solos</li><li>Citas desde Instagram o WhatsApp con un enlace</li><li>Recordatorios por email</li><li>Caja con cobros, propinas y cierre del día</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="unas">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="estetica"><h4>Estética</h4><p class="for">Para centros de estética</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>Faciales, corporales, depilación con cera y maquillaje ya preparados</li><li>Agenda del equipo con acceso propio</li><li>Aviso «¿Te toca ya?» cuando la clienta debería volver</li><li>Bonos de sesiones (faciales, presoterapia…) que se descuentan solos</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros, productos e informes</li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>Faciales, corporales, depilación con cera y maquillaje ya preparados</li><li>Agenda del equipo con acceso propio</li><li>Aviso «¿Te toca ya?» cuando la clienta debería volver</li><li>Bonos de sesiones (faciales, presoterapia…) que se descuentan solos</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros, productos e informes</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="estetica">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="depilacion"><h4>Depilación láser</h4><p class="for">Para centros de depilación láser</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>Todas las zonas, de mujer y de hombre, con su duración y precio</li><li>Aviso automático cuando toca la siguiente sesión</li><li>Bonos de 6 sesiones por zona: se descuentan solos y se ve lo que le queda</li><li>Agenda de cada cabina o profesional</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros e informes</li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>Todas las zonas, de mujer y de hombre, con su duración y precio</li><li>Aviso automático cuando toca la siguiente sesión</li><li>Bonos de 6 sesiones por zona: se descuentan solos y se ve lo que le queda</li><li>Agenda de cada cabina o profesional</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros e informes</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="depilacion">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="masajes"><h4>Masajes y spa</h4><p class="for">Para centros de masajes y pequeños spas</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>Masajes, piedras calientes, reflexología, circuito de spa y rituales</li><li>Agenda de cada masajista</li><li>Aviso «¿Te toca ya?» para que vuelvan</li><li>Bonos de masajes y circuitos que se descuentan solos</li><li>Venta de tarjetas regalo y productos en caja</li><li>Informes por día, mes y profesional</li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>Masajes, piedras calientes, reflexología, circuito de spa y rituales</li><li>Agenda de cada masajista</li><li>Aviso «¿Te toca ya?» para que vuelvan</li><li>Bonos de masajes y circuitos que se descuentan solos</li><li>Venta de tarjetas regalo y productos en caja</li><li>Informes por día, mes y profesional</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="masajes">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="micro"><h4>Micropigmentación</h4><p class="for">Para estudios de micropigmentación y microblading</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>Cejas, eyeliner, labios, areola y retoques ya preparados</li><li>Aviso automático cuando toca el retoque</li><li>Bonos de tratamiento + retoque que se descuentan solos</li><li>Agenda con citas largas sin solaparse</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros, productos e informes</li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>Cejas, eyeliner, labios, areola y retoques ya preparados</li><li>Aviso automático cuando toca el retoque</li><li>Bonos de tratamiento + retoque que se descuentan solos</li><li>Agenda con citas largas sin solaparse</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros, productos e informes</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="micro">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
         </div>
       </div>
@@ -555,31 +555,31 @@ footer nav a:hover{text-decoration:underline}
           <div class="phone mini"><img src="capturas/fisio/4-cita.jpg" alt="Cita de una clínica de fisioterapia con las notas de la sesión y el bono del paciente" width="390" height="844" loading="lazy"></div></div>
         <div class="cards">
           <article class="card" data-galeria="fisio"><h4>Fisioterapia y osteopatía</h4><p class="for">Para clínicas y fisios por su cuenta</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>Primera visita, sesiones, osteopatía, punción seca, suelo pélvico… ya preparados</li><li>Notas de cada sesión e historia clínica del paciente, solo para el equipo</li><li>Bonos de 5 y 10 sesiones: se venden, se descuentan y se ve lo que queda</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros, informes y agenda de cada fisio</li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>Primera visita, sesiones, osteopatía, punción seca, suelo pélvico… ya preparados</li><li>Notas de cada sesión e historia clínica del paciente, solo para el equipo</li><li>Bonos de 5 y 10 sesiones: se venden, se descuentan y se ve lo que queda</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros, informes y agenda de cada fisio</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="fisio">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="podologia"><h4>Podología</h4><p class="for">Para clínicas podológicas</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>Quiropodia, estudio de la pisada, plantillas, uña encarnada… ya preparados</li><li>Notas de cada visita e historia clínica del paciente</li><li>Bonos de revisiones con lo que queda y su caducidad</li><li>Aviso cuando toca la siguiente revisión</li><li>Caja con cobros, productos e informes</li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>Quiropodia, estudio de la pisada, plantillas, uña encarnada… ya preparados</li><li>Notas de cada visita e historia clínica del paciente</li><li>Bonos de revisiones con lo que queda y su caducidad</li><li>Aviso cuando toca la siguiente revisión</li><li>Caja con cobros, productos e informes</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="podologia">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="psicologia"><h4>Psicología</h4><p class="for">Para consultas y gabinetes</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>Primera consulta, sesión individual, de pareja, familiar y online</li><li>Notas de cada sesión, privadas: solo las ve el equipo, nunca el paciente</li><li>Bonos de 4 y 8 sesiones</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros e informes por profesional</li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>Primera consulta, sesión individual, de pareja, familiar y online</li><li>Notas de cada sesión, privadas: solo las ve el equipo, nunca el paciente</li><li>Bonos de 4 y 8 sesiones</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros e informes por profesional</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="psicologia">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="nutricion"><h4>Nutrición y dietética</h4><p class="for">Para dietistas y nutricionistas</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>Primera consulta, revisiones, online y planes especiales</li><li>Notas de cada revisión: peso, medidas y cambios del plan</li><li>Bonos de revisiones con lo que queda</li><li>Aviso cuando toca la siguiente revisión</li><li>Caja con cobros, productos e informes</li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>Primera consulta, revisiones, online y planes especiales</li><li>Notas de cada revisión: peso, medidas y cambios del plan</li><li>Bonos de revisiones con lo que queda</li><li>Aviso cuando toca la siguiente revisión</li><li>Caja con cobros, productos e informes</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="nutricion">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="logopedia"><h4>Logopedia</h4><p class="for">Para logopedas y centros de logopedia</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>Valoración, logopedia infantil, voz, tartamudez, deglución… ya preparados</li><li>Notas de cada sesión e historia del paciente, solo para el equipo</li><li>Bonos de 4 y 8 sesiones con lo que queda</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros e informes</li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>Valoración, logopedia infantil, voz, tartamudez, deglución… ya preparados</li><li>Notas de cada sesión e historia del paciente, solo para el equipo</li><li>Bonos de 4 y 8 sesiones con lo que queda</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros e informes</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="logopedia">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="terapia"><h4>Terapia ocupacional</h4><p class="for">Para terapeutas ocupacionales y centros infantiles</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>Integración sensorial, terapia infantil, mano, estimulación cognitiva… ya preparados</li><li>Notas de cada sesión e historia del paciente</li><li>Bonos de sesiones con lo que queda</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros e informes</li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>Integración sensorial, terapia infantil, mano, estimulación cognitiva… ya preparados</li><li>Notas de cada sesión e historia del paciente</li><li>Bonos de sesiones con lo que queda</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros e informes</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="terapia">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="quiro"><h4>Quiropráctica</h4><p class="for">Para quiroprácticos y centros de quiropráctica</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>Primera visita, ajustes, revisiones, embarazo y niños</li><li>Notas de cada ajuste e historia del paciente</li><li>Bonos de 5 y 10 ajustes</li><li>Aviso cuando toca la siguiente revisión</li><li>Caja con cobros, productos e informes</li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>Primera visita, ajustes, revisiones, embarazo y niños</li><li>Notas de cada ajuste e historia del paciente</li><li>Bonos de 5 y 10 ajustes</li><li>Aviso cuando toca la siguiente revisión</li><li>Caja con cobros, productos e informes</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="quiro">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="matrona"><h4>Matrona</h4><p class="for">Para matronas por su cuenta y consultas</p>
-            <ul><li>Página para pedir cita sin llamar</li><li>Preparación al parto, seguimiento, lactancia, posparto y suelo pélvico</li><li>Notas de cada sesión e historia de la paciente</li><li>Curso de preparación al parto como bono de sesiones</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros, productos e informes</li></ul>
+            <ul><li>Página para pedir cita sin llamar</li><li>Preparación al parto, seguimiento, lactancia, posparto y suelo pélvico</li><li>Notas de cada sesión e historia de la paciente</li><li>Curso de preparación al parto como bono de sesiones</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros, productos e informes</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="matrona">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
           <article class="card" data-galeria="entrena"><h4>Entrenamiento personal</h4><p class="for">Para entrenadores personales y estudios</p>
-            <ul><li>Página para reservar sesión sin llamar</li><li>Sesión individual, en pareja, online y grupo reducido</li><li>Notas de cada entreno: pesos, marcas y cambios del plan</li><li>Bonos de 8 y 12 sesiones con lo que queda y su caducidad</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros e informes por entrenador</li></ul>
+            <ul><li>Página para reservar sesión sin llamar</li><li>Sesión individual, en pareja, online y grupo reducido</li><li>Notas de cada entreno: pesos, marcas y cambios del plan</li><li>Bonos de 8 y 12 sesiones con lo que queda y su caducidad</li><li>Recordatorio el día antes con enlace para cambiar o cancelar</li><li>Caja con cobros e informes por entrenador</li><li><span>Emitir y rectificar facturas <span class="tier">Opcional</span></span></li><li><span>Contestador que coge el teléfono y da citas <span class="tier">Opcional</span></span></li></ul>
             <button class="ver" type="button" data-abrir="entrena">Ver la app por dentro <span aria-hidden="true">→</span></button></article>
         </div>
       </div>
@@ -715,6 +715,32 @@ footer nav a:hover{text-decoration:underline}
     </div>
   </section>
 
+  <section class="block" id="opcionales">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Opcionales</p>
+        <h2>Añade solo lo que necesites</h2>
+        <p>Para todas las apps de belleza y salud. Tu app funciona sin ellos: los contratas aparte, cuando quieras.</p>
+      </div>
+      <div class="plans">
+        <article class="plan alt">
+          <p class="kind">Contestador <span class="tier">Próximamente</span></p>
+          <h3>Coge el teléfono cuando tú no puedes</h3>
+          <p>Si estás atendiendo o has cerrado, un asistente con inteligencia artificial contesta la llamada y apunta la cita en tu agenda.</p>
+          <ul><li>Da citas mirando tus huecos libres</li><li>Cambia y cancela citas</li><li>Dice tus precios, tu horario y tu dirección</li><li>Toma recados y te los manda</li><li>Conservas tu número, fijo o móvil, y eliges la voz y el saludo</li></ul>
+          <a class="btn" href="#contacto">Avísame cuando esté</a>
+        </article>
+        <article class="plan">
+          <p class="kind">Facturas (versión PRO)</p>
+          <h3>Emite y rectifica facturas desde la app</h3>
+          <p><b>Emitir</b> es hacerle la factura a un cliente: sale en PDF, con tus datos y su número, a partir de lo que le has cobrado. <b>Rectificar</b> es corregir una que ya diste, por ejemplo por un error o una devolución: la app hace otra que la anula, sin borrar la primera.</p>
+          <ul><li>Numeración seguida, sin saltos</li><li>IVA de servicios y de productos por separado, o exento si te corresponde</li><li>Listado de facturas para tu gestor</li></ul>
+          <a class="btn ghost" href="#contacto">Pregúntanos</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="block carta" id="a-la-carta">
     <div class="wrap">
       <div>
@@ -788,7 +814,7 @@ footer nav a:hover{text-decoration:underline}
       <div class="head">
         <p class="eyebrow">Precios</p>
         <h2>Elige versión</h2>
-        <p>Barbería, peluquería y uñas tienen dos versiones, con o sin facturación, y puedes pasar de una a otra. En fontanería, electricidad, taller mecánico y hotel la facturación va incluida siempre.</p>
+        <p>Las apps de belleza y salud tienen dos versiones, con o sin facturas, y puedes pasar a la Completa cuando quieras. En los oficios, el taller y los alojamientos las facturas van incluidas siempre.</p>
       </div>
       <div class="plans">
         <article class="plan">
@@ -839,7 +865,8 @@ footer nav a:hover{text-decoration:underline}
         <details><summary>¿Funciona en el móvil?</summary><p>Sí. La abres directamente desde el enlace del email en el móvil, la tablet o el ordenador, y la puedes añadir a la pantalla de inicio como una app más.</p></details>
         <details><summary>¿Dónde se guardan mis datos?</summary><p>Tu app va alojada en Kattappi: por eso no tienes que instalar nada. Tus datos se guardan en una hoja de Google en la cuenta de Kattappi, separada de la de los demás negocios, y solo los usamos para darte el servicio. Su escáner tampoco nos manda nada: lee el documento en el propio móvil o tablet, sin guardar ninguna foto.</p></details>
         <details><summary>¿Qué pasa si dejo de pagar?</summary><p>Si no renuevas el pago anual, la app se pausa hasta que lo hagas. Tus datos no se borran: al renovar, sigue todo como lo dejaste.</p></details>
-        <details><summary>¿Puedo pasar de la Básica a la Completa?</summary><p>Sí. La Completa es otra app: te damos una licencia nueva y te explicamos cómo hacer el cambio antes de empezar.</p></details>
+        <details><summary>¿Puedo pasar de la Básica a la Completa?</summary><p>Sí, cuando quieras. En belleza y salud sigues con la misma app: conservas tu agenda, tus clientes, tus enlaces y tu contraseña, y aparece el apartado de facturas.</p></details>
+        <details><summary>¿Qué es el contestador?</summary><p>Un asistente con inteligencia artificial que coge el teléfono cuando tú no contestas y da la cita en tu agenda. Es un servicio opcional, con cuota mensual aparte, para las apps de belleza y salud. Estamos terminando las pruebas: escríbenos y te avisamos cuando esté disponible.</p></details>
         <details><summary>¿Qué documentos lee el escáner del hotel?</summary><p>El DNI y el NIE españoles, los pasaportes de cualquier país, los carnés de otros países que llevan líneas &lt;&lt;&lt;&lt; y el permiso de conducir europeo. Recepción elige el documento y lo enseña a la cámara (el DNI, por las dos caras); los datos se rellenan solos y se revisan antes de enviar el parte. No se hace ninguna foto. El código postal no viene en el DNI y se escribe a mano, igual que los documentos que no lleven esas líneas.</p></details>
         <details><summary>¿Puedo cambiar los servicios y los precios?</summary><p>Sí, todo se cambia desde Ajustes: servicios, duraciones, horarios, personal, textos de los avisos y colores.</p></details>
       </div>
